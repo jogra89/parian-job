@@ -290,7 +290,7 @@ const TABS = [['home', '◉', 'Αρχική'], ['script', '▤', 'Κείμενο
   ['cues', '♪', 'Ηχητικά'], ['c2c', '⚑', 'Cue-to-cue'], ['stats', '▥', 'Στατιστικά'], ['notes', '✎', 'Σημειώσεις']];
 const DEF = { actor: '', tab: 'home', scene: 1, only: false, known: {}, hint: 'all', pmode: 'text', pscene: 0, dirs: true, weak: false,
   shuffle: false, card: 0, props: {}, cues: {}, propCat: '', propScene: 0, cueKind: '', cueScene: 0, roleSort: 'order', roleActor: '',
-  fastOnly: false, notes: '', plan: '', fs: 16, cast: {}, away: {}, read: {}, ov: {}, fut: [], futOff: {}, log: {}, absTab: 'day', sheetActor: '', c2cScene: 0, subs: false, nDate: '', nScene: 0, nWho: '' };
+  fastOnly: false, notes: '', plan: '', fs: 16, cast: {}, away: {}, read: {}, ov: {}, fut: [], futOff: {}, log: {}, absTab: 'day', sheetActor: '', c2cScene: 0, subs: false, nDate: '', nScene: 0, nActor: '', nRole: '' };
 const RNOTES = [{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΜΗΤΣΟΣ"],"h":"Βαράκι","t":"Μπροστά."},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ"],"h":"Θόρυβος κλειδιών","t":"Να παίζει με το σκοινί, όχι με τα κλειδιά."},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":"*","h":"Παπούτσια","t":"Η Χριστίνα κάνει κίνηση τύπου Mr. Bean. Όλοι κάνουν μορφασμό ότι μυρίζουν τα παπούτσια.","lead":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ"]},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ","ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ"],"h":"Μετά τη λέξη «τρένο»","t":"Όταν η Ζωή χτυπάει την Ελπίδα, το κάνει αργά και με μορφασμό. Η Χριστίνα είναι ευχαριστημένη."},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ","ΚΟΣΜΑΣ"],"h":"Έξοδος Διευθυντή","t":"Μόλις βγει, γυρνάει να δει ότι όλα είναι οκ. Η Ζωή τής κάνει «οκ», όπως το έκαναν."},{"date":"2026-12-02","seq":1,"g":"Το κελί γεμίζει","roles":"*","h":"Σπρωξίματα","t":"Ο ένας σπρώχνει τον άλλον με ανοιχτά χέρια, να φαίνεται. Αλλάζουν θέση ένας ένας, ξεχωριστά."},{"date":"2026-12-02","seq":1,"g":"Το κελί γεμίζει","roles":["ΣΥΖΥΓΟΣ ΤΟΥ ΦΥΛΑΚΑ"],"h":"Είσοδος με τα παιδιά","t":"Με ύφος και διακριτικό κούνημα τύπου «Όλγα Τρέμη»."},{"date":"2026-12-02","seq":1,"g":"Το κελί γεμίζει","roles":"*","h":"«ΑΑΑΑ! Πώς μπήκατε εδώ μέσα;!»","t":"Παγώνουν όλοι. Μόνο ο Στάθης (Παιδί 1) συνεχίζει υπερκινητικά.","lead":["ΠΑΙΔΙ ΤΟΥ ΦΥΛΑΚΑ 1"]},{"date":"2026-12-02","seq":1,"g":"Χορογραφία «Πέτρα-μολύβι»","roles":"*","h":"","t":"","lead":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ","ΤΟΝΙ","ΜΗΤΣΟΣ"],"steps":["Η Χριστίνα έρχεται μπροστά, δίπλα δίπλα με τον Στέργιο (Τόνι).","Πέφτουν τα κλειδιά.","Χριστίνα και Στέργιος κοιτάζουν ψηλά, τα χέρια όλων. Οι άλλοι κοιτάζουν κάτω, τα κλειδιά. Τα χέρια μένουν επάνω σε «πέτρα».","Η Χριστίνα βλέπει ότι της λείπουν τα κλειδιά.","Όπως τρέχει, ο Μήτσος τής κλείνει το κελί."]},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ"],"h":"Σκαμπό","t":"Πολύ κοντά μεταξύ τους. Η Ελπίδα κρατάει τη Ζωή από τους ώμους."},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ"],"h":"Status","t":"Ζωή (Κοσμάς) 4, Ελπίδα (Μήτσος) 10."},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ"],"h":"Σκέψεις","t":"Σε κάθε σκέψη για το τι θα πει στον Μήτσο, γυρνάει προς τα πίσω. Το «Όχι, όχι» μετά από παύση."},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ"],"h":"«Το 'μαθε όλη η φυλακή!»","t":"Ο Κοσμάς καταλαβαίνει τα νεύρα του Μήτσου και δεν ξαναγυρνάει το κεφάλι. Γυρνάει πάλι στο «Θα αυτοσχεδιάσουμε»."},{"date":"2026-12-02","seq":2,"g":"Να φτιάξουμε","roles":[],"h":"","t":"Τιμόνι γουρούνας με καθρέφτες."},{"date":"2026-12-02","seq":3,"g":"Βασίλης","roles":["ΒΑΣΙΛΗΣ"],"h":"Τικ","t":"Μιλάει με το «ωστόσο» και έχει τικ με κίνηση στο κεφάλι."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Εναλλαγές","t":"Να μην είναι φλατ."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Τα 500 της Φαίης","t":"Η λέξη «πεντακόσιες» με στόμφο."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Αυξημένα έξοδα","t":"Μασημένα, να μην ακούγονται."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Φάκελοι","t":"Τους δίνει από πάνω, πίσω από τον ώμο, χωρίς να κοιτάει."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Μπαίνει η Βιολέττα","t":"Αλλάζει ύφος και μιλάει στην κόρη του με περισσότερο θάρρος. Μετά είναι αγχωμένος, γιατί περιμένει τον επιθεωρητή."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"«Υπερασφαλής!»","t":"Μεγάλο."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"«Χίλιες δραχμές τον μήνα...»","t":"Με αγανάκτηση."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"Με τον Ληστή 2","t":"Δεν τον κοιτάζει, βαριέται που ζει. Τα λέει μονότονα, φλατ, χωρίς τελείες."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"«Οοου νόουυ...»","t":"Αλλάζει, γιατί ξαφνικά θεωρεί τον ληστή homie."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"Με τον γιο της (Σώτος)","t":"Να μην είναι φλατ."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"«Ευτυχώς που σαι άχρηστος!»","t":"Προσωπική συνειδητοποίηση."},{"date":"2026-12-02","seq":3,"g":"Ληστής 2","roles":["ΛΗΣΤΗΣ 2"],"h":"Άλλο άτομο από τον Κοσμά","t":"Κρατάει τη μάσκα σε όλη τη σκηνή, με άλλη φωνή και άλλο σώμα. Ο Ληστής 2 πιο βαρύς και αργός, ο Κοσμάς νευρικός και γρήγορος."},{"date":"2026-12-02","seq":3,"g":"Ληστής 2","roles":["ΛΗΣΤΗΣ 2"],"h":"Η αίτηση","t":"Πάει στο γραφείο της Φαίης και σημειώνει για λίγο. Μετά κάθεται εκεί και παρακολουθεί όλη την υπόλοιπη σκηνή, χωρίς να κάνει τίποτα."},{"date":"2026-12-02","seq":3,"g":"Ληστής 2","roles":["ΛΗΣΤΗΣ 2"],"h":"Blackout","t":"Λέει «Επιτέλους!» και τρέχει μέσα μαζί με τους άλλους."},{"date":"2026-12-02","seq":3,"g":"Σκιαδάς","roles":["Μ. ΣΚΙΑΔΑΣ"],"h":"Status","t":"Άλλο με τη Φαίη, άλλο με τον Σαρρή."},{"date":"2026-12-02","seq":3,"g":"Σκιαδάς","roles":["Μ. ΣΚΙΑΔΑΣ"],"h":"«Ασφαλές...; Τα λέμε, Σαρρή»","t":"Μετά το «υπερασφαλής» μπαίνουν Φαίη, Τάκης και Βασίλης. Δείχνει ξάφνιασμα πριν το πει."}];
 const DIRECTOR = 'ΣΚΗΝΟΘΕΤΗΣ';
 // ── διανομή: ό,τι εξαρτάται από το «ποιος παίζει τι» ξαναχτίζεται από εδώ
@@ -347,6 +347,7 @@ function clean(raw) {
   for (const k of Object.keys(DEF)) if (raw[k] !== undefined && typeof raw[k] === typeof DEF[k]) s[k] = raw[k];
   if (!D.actors.some(a => a.name === s.actor)) s.actor = '';
   if (!TABS.some(t => t[0] === s.tab)) s.tab = 'home';
+  s.nDate = ''; s.nScene = 0; s.nActor = ''; s.nRole = '';
   if (!D.scenes.some(x => x.seq === s.scene)) s.scene = 1;
   if (!D.scenes.some(x => x.seq === s.pscene)) s.pscene = 0;
   if (!['', 'live', 'music', 'rec', 'me', 'open'].includes(s.cueKind)) s.cueKind = '';
@@ -438,6 +439,7 @@ function render() {
   frame();
   const v = VIEWS[S.tab] || VIEWS.home;
   app.innerHTML = v();
+  document.getElementById('identity').style.display = S.tab === 'notes' ? 'none' : '';
   (BIND[S.tab] || (() => {}))();
   bindCommon();
 }
@@ -1172,15 +1174,14 @@ function bindPlanDay() {
   document.getElementById('plan-copy').onclick = () => { const away = awaySet(); copyText(planText(planFor(away), away), 'plan-box', 'plan-msg'); };
   const sp = document.getElementById('subs-p'); if (sp) sp.onchange = e => { S.subs = e.target.checked; save(); render(); };
 }
-// ── σημειώσεις πρόβας: φίλτρα ανά ημερομηνία, σκηνή, ηθοποιό ή χαρακτήρα
+// ── σημειώσεις πρόβας: τέσσερα φίλτρα (ημερομηνία, σκηνή, ηθοποιός, χαρακτήρας)· ηθοποιός/χαρακτήρας = μόνο όσες τον ονομάζουν
 const noteDate = d => { const x = dOf(d); return `${['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'][x.getDay()]} ${x.getDate()}/${x.getMonth() + 1}/${x.getFullYear()}`; };
-const noteRoles = x => x.roles === '*' ? D.cast.roles.filter(r => r.scenes.includes(x.seq)).map(r => r.role) : x.roles;
+const noteRoles = x => x.roles === '*' ? x.lead || [] : x.roles;
 function noteHit(x) {
   if (S.nDate && x.date !== S.nDate) return false;
   if (S.nScene && x.seq !== S.nScene) return false;
-  if (!S.nWho) return true;
-  const k = S.nWho[0], v = S.nWho.slice(2), rs = noteRoles(x);
-  return k === 'r' ? rs.includes(v) : rs.some(r => actorOf(r) === v);
+  // ηθοποιός και χαρακτήρας μαζί: ο ίδιος ρόλος πρέπει να ταιριάζει και στα δύο
+  return (!S.nActor && !S.nRole) || noteRoles(x).some(r => (!S.nRole || r === S.nRole) && (!S.nActor || actorOf(r) === S.nActor));
 }
 const notePill = r => { const a = actorOf(r); return `<span class="pill" style="--pc:${lightP(a)}">${a ? esc(a) + ' ' : ''}<small>${esc(r)}</small></span>`; };
 function noteItem(x) {
@@ -1200,19 +1201,20 @@ function notesList() {
 function notesView() {
   const dates = [...new Set(RNOTES.map(x => x.date))].sort().reverse(), scs = [...new Set(RNOTES.map(x => x.seq))].sort((a, b) => a - b);
   if (S.nDate && !dates.includes(S.nDate)) S.nDate = ''; if (S.nScene && !scs.includes(S.nScene)) S.nScene = 0;
-  const rs = D.cast.roles.filter(r => RNOTES.some(x => noteRoles(x).includes(r.role))), as = D.actors.filter(a => rs.some(r => actorOf(r.role) === a.name));
-  if (S.nWho && ![...as.map(a => 'a:' + a.name), ...rs.map(r => 'r:' + r.role)].includes(S.nWho)) S.nWho = '';
+  const rs = D.cast.roles.filter(r => !r.off || r.role === S.nRole), as = D.actors;
+  if (S.nActor && !actorBy[S.nActor]) S.nActor = ''; if (S.nRole && !rs.some(r => r.role === S.nRole)) S.nRole = '';
   const o = (v, t, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
-  const n = RNOTES.filter(noteHit).length, on = S.nDate || S.nScene || S.nWho;
+  const n = RNOTES.filter(noteHit).length, on = S.nDate || S.nScene || S.nActor || S.nRole;
   return `<div class="panel rn-f"><label class="tiny">Ημερομηνία<select class="field" id="n-date">${o('', 'Όλες', S.nDate)}${dates.map(d => o(d, noteDate(d), S.nDate)).join('')}</select></label>
     <label class="tiny">Σκηνή<select class="field" id="n-scene">${o('0', 'Όλες', String(S.nScene))}${scs.map(q => o(String(q), `Σκηνή ${q}`, String(S.nScene))).join('')}</select></label>
-    <label class="tiny">Ηθοποιός ή χαρακτήρας<select class="field" id="n-who">${o('', 'Όλοι', S.nWho)}<optgroup label="Ηθοποιοί">${as.map(a => o('a:' + a.name, a.name, S.nWho)).join('')}</optgroup><optgroup label="Χαρακτήρες">${rs.map(r => o('r:' + r.role, r.role, S.nWho)).join('')}</optgroup></select></label>
+    <label class="tiny">Ηθοποιός<select class="field" id="n-actor">${o('', 'Όλοι', S.nActor)}${as.map(a => o(a.name, a.name, S.nActor)).join('')}</select></label>
+    <label class="tiny">Χαρακτήρας<select class="field" id="n-role">${o('', 'Όλοι', S.nRole)}${rs.map(r => o(r.role, r.role, S.nRole)).join('')}</select></label>
     <span class="small" aria-live="polite">${n} ${n === 1 ? 'σημείωση' : 'σημειώσεις'}</span>${on ? '<button class="btn" id="n-clear">Καθαρισμός φίλτρων</button>' : ''}</div>${notesList()}`;
 }
 function bindNotes() {
   const set = (id, f) => { const e = document.getElementById(id); if (e) e.onchange = () => { f(e.value); save(); render(); const z = document.getElementById(id); if (z) z.focus(); }; };
-  set('n-date', v => { S.nDate = v; }); set('n-scene', v => { S.nScene = +v; }); set('n-who', v => { S.nWho = v; });
-  const c = document.getElementById('n-clear'); if (c) c.onclick = () => { S.nDate = ''; S.nScene = 0; S.nWho = ''; save(); render(); };
+  set('n-date', v => { S.nDate = v; }); set('n-scene', v => { S.nScene = +v; }); set('n-actor', v => { S.nActor = v; }); set('n-role', v => { S.nRole = v; });
+  const c = document.getElementById('n-clear'); if (c) c.onclick = () => { S.nDate = ''; S.nScene = 0; S.nActor = ''; S.nRole = ''; save(); render(); };
 }
 
 // ── σκηνές
