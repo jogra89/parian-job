@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="2d656540dd18d229"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="4877919d4c155af9"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -224,6 +224,20 @@ mark{background:var(--orange);color:var(--ink)}
 .confirm{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700}
 .stack{display:grid;gap:12px}
 .two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+/* ── ενότητες σε σειρές, χωρίς κύλιση ── */
+nav{flex-wrap:wrap;overflow:visible}
+nav button{flex:1 1 auto}
+.brandrow .push{margin-left:auto}
+.icobtn{display:none;border:2px solid var(--ink);min-width:40px;min-height:40px;padding:0 8px;font-weight:900;font-size:18px;line-height:1}
+.icobtn.set{display:inline-block}.icobtn[aria-current="page"]{background:var(--blue)}
+.set-l{display:flex;gap:12px;align-items:flex-start;cursor:pointer;line-height:1.45}.set-l input{width:26px;height:26px;flex:none;margin:0}
+@media (max-width:899px){
+  .top,.top-in{display:contents}
+  .brandrow{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:3px solid var(--ink);padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+  .brandrow .badge{display:none}.icobtn{display:inline-block}
+  nav{padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--ink)}
+  nav button{font-size:11.5px;padding:6px 8px;min-height:40px}
+}
 /* ── σημειώσεις πρόβας ── */
 .rn-f{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}.rn-f label{display:grid;gap:4px;flex:1 1 180px;min-width:0}.rn-f select{width:100%}
 .rn-day>h2{margin:20px 0 10px}.rnl{list-style:none;margin:0 0 12px;padding:0}.rn{padding:9px 0;border-top:1px solid var(--ink)}.rn p{margin:0;line-height:1.5}.rn ol{margin:4px 0 0;padding-left:22px;line-height:1.5}.rn-who{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}.rn-who .pill{white-space:normal}
@@ -301,7 +315,7 @@ table.cal td{vertical-align:middle}table.cal tr.we td{background:var(--grey)}tab
 .c2c.mv .c2c-k{background:#fffbe6}.c2c.sfx .c2c-k{background:var(--orange)}.c2c.lx .c2c-k{background:var(--blue)}
 .c2c-t{flex:1;line-height:1.45}.c2c-row .go{flex:0 0 auto}
 @media print{
-  .top,.identity,.noprint,.botnav{display:none!important}
+  .top,.brandrow,nav,.identity,.noprint,.botnav{display:none!important}
   .wrap{padding:0;max-width:none}
   body{font-size:11px}
   .sheetpg{border:0;padding:0;margin:0;break-after:page;font-size:10.5px}
@@ -321,7 +335,7 @@ ul.clean{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 
 <header class="top">
   <div class="top-in">
-    <div class="brandrow"><div class="brand">THE PARIAN J<i>O</i>B</div><span class="badge" id="badge"></span></div>
+    <div class="brandrow"><div class="brand">THE PARIAN J<i>O</i>B</div><span class="badge push" id="badge"></span><button type="button" class="icobtn push" id="nav-btn" aria-label="Στις ενότητες">☰</button><button type="button" class="icobtn set" id="set-btn" aria-label="Ρυθμίσεις">⚙</button></div>
     <nav id="nav" aria-label="Ενότητες"></nav>
   </div>
 </header>
@@ -342,7 +356,8 @@ const TABS = [['home', '◉', 'Αρχική'], ['script', '▤', 'Κείμενο
   ['cues', '♪', 'Ηχητικά'], ['c2c', '⚑', 'Cue-to-cue'], ['stats', '▥', 'Στατιστικά'], ['notes', '✎', 'Σημειώσεις']];
 const DEF = { actor: '', tab: 'home', scene: 1, only: false, known: {}, hint: 'all', pmode: 'text', pscene: 0, dirs: true, weak: false,
   shuffle: false, card: 0, props: {}, cues: {}, propCat: '', propScene: 0, cueKind: '', cueScene: 0, roleSort: 'order', roleActor: '',
-  fastOnly: false, notes: '', plan: '', fs: 16, cast: {}, away: {}, read: {}, ov: {}, fut: [], futOff: {}, log: {}, absTab: 'day', sheetActor: '', c2cScene: 0, subs: false, nDate: '', nScene: 0, nActor: '', nRole: '' };
+  fastOnly: false, notes: '', plan: '', fs: 16, cast: {}, away: {}, read: {}, ov: {}, fut: [], futOff: {}, log: {}, absTab: 'day', sheetActor: '', c2cScene: 0, subs: false, nDate: '', nScene: 0, nActor: '', nRole: '', rot: false };
+TABS.push(['settings', '⚙', 'Ρυθμίσεις']);
 const RNOTES = [{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΜΗΤΣΟΣ"],"h":"Βαράκι","t":"Μπροστά."},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ"],"h":"Θόρυβος κλειδιών","t":"Να παίζει με το σκοινί, όχι με τα κλειδιά."},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":"*","h":"Παπούτσια","t":"Η Χριστίνα κάνει κίνηση τύπου Mr. Bean. Όλοι κάνουν μορφασμό ότι μυρίζουν τα παπούτσια.","lead":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ"]},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ","ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ"],"h":"Μετά τη λέξη «τρένο»","t":"Όταν η Ζωή χτυπάει την Ελπίδα, το κάνει αργά και με μορφασμό. Η Χριστίνα είναι ευχαριστημένη."},{"date":"2026-12-02","seq":1,"g":"Αρχή","roles":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ","ΚΟΣΜΑΣ"],"h":"Έξοδος Διευθυντή","t":"Μόλις βγει, γυρνάει να δει ότι όλα είναι οκ. Η Ζωή τής κάνει «οκ», όπως το έκαναν."},{"date":"2026-12-02","seq":1,"g":"Το κελί γεμίζει","roles":"*","h":"Σπρωξίματα","t":"Ο ένας σπρώχνει τον άλλον με ανοιχτά χέρια, να φαίνεται. Αλλάζουν θέση ένας ένας, ξεχωριστά."},{"date":"2026-12-02","seq":1,"g":"Το κελί γεμίζει","roles":["ΣΥΖΥΓΟΣ ΤΟΥ ΦΥΛΑΚΑ"],"h":"Είσοδος με τα παιδιά","t":"Με ύφος και διακριτικό κούνημα τύπου «Όλγα Τρέμη»."},{"date":"2026-12-02","seq":1,"g":"Το κελί γεμίζει","roles":"*","h":"«ΑΑΑΑ! Πώς μπήκατε εδώ μέσα;!»","t":"Παγώνουν όλοι. Μόνο ο Στάθης (Παιδί 1) συνεχίζει υπερκινητικά.","lead":["ΠΑΙΔΙ ΤΟΥ ΦΥΛΑΚΑ 1"]},{"date":"2026-12-02","seq":1,"g":"Χορογραφία «Πέτρα-μολύβι»","roles":"*","h":"","t":"","lead":["ΔΙΕΥΘΥΝΤΗΣ ΦΥΛΑΚΩΝ","ΤΟΝΙ","ΜΗΤΣΟΣ"],"steps":["Η Χριστίνα έρχεται μπροστά, δίπλα δίπλα με τον Στέργιο (Τόνι).","Πέφτουν τα κλειδιά.","Χριστίνα και Στέργιος κοιτάζουν ψηλά, τα χέρια όλων. Οι άλλοι κοιτάζουν κάτω, τα κλειδιά. Τα χέρια μένουν επάνω σε «πέτρα».","Η Χριστίνα βλέπει ότι της λείπουν τα κλειδιά.","Όπως τρέχει, ο Μήτσος τής κλείνει το κελί."]},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ"],"h":"Σκαμπό","t":"Πολύ κοντά μεταξύ τους. Η Ελπίδα κρατάει τη Ζωή από τους ώμους."},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ"],"h":"Status","t":"Ζωή (Κοσμάς) 4, Ελπίδα (Μήτσος) 10."},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ"],"h":"Σκέψεις","t":"Σε κάθε σκέψη για το τι θα πει στον Μήτσο, γυρνάει προς τα πίσω. Το «Όχι, όχι» μετά από παύση."},{"date":"2026-12-02","seq":2,"g":"","roles":["ΚΟΣΜΑΣ","ΜΗΤΣΟΣ"],"h":"«Το 'μαθε όλη η φυλακή!»","t":"Ο Κοσμάς καταλαβαίνει τα νεύρα του Μήτσου και δεν ξαναγυρνάει το κεφάλι. Γυρνάει πάλι στο «Θα αυτοσχεδιάσουμε»."},{"date":"2026-12-02","seq":2,"g":"Να φτιάξουμε","roles":[],"h":"","t":"Τιμόνι γουρούνας με καθρέφτες."},{"date":"2026-12-02","seq":3,"g":"Βασίλης","roles":["ΒΑΣΙΛΗΣ"],"h":"Τικ","t":"Μιλάει με το «ωστόσο» και έχει τικ με κίνηση στο κεφάλι."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Εναλλαγές","t":"Να μην είναι φλατ."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Τα 500 της Φαίης","t":"Η λέξη «πεντακόσιες» με στόμφο."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Αυξημένα έξοδα","t":"Μασημένα, να μην ακούγονται."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Φάκελοι","t":"Τους δίνει από πάνω, πίσω από τον ώμο, χωρίς να κοιτάει."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"Μπαίνει η Βιολέττα","t":"Αλλάζει ύφος και μιλάει στην κόρη του με περισσότερο θάρρος. Μετά είναι αγχωμένος, γιατί περιμένει τον επιθεωρητή."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"«Υπερασφαλής!»","t":"Μεγάλο."},{"date":"2026-12-02","seq":3,"g":"Σαρρής","roles":["Κ. ΣΑΡΡΗΣ"],"h":"«Χίλιες δραχμές τον μήνα...»","t":"Με αγανάκτηση."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"Με τον Ληστή 2","t":"Δεν τον κοιτάζει, βαριέται που ζει. Τα λέει μονότονα, φλατ, χωρίς τελείες."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"«Οοου νόουυ...»","t":"Αλλάζει, γιατί ξαφνικά θεωρεί τον ληστή homie."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"Με τον γιο της (Σώτος)","t":"Να μην είναι φλατ."},{"date":"2026-12-02","seq":3,"g":"Φαίη","roles":["ΦΑΙΗ"],"h":"«Ευτυχώς που σαι άχρηστος!»","t":"Προσωπική συνειδητοποίηση."},{"date":"2026-12-02","seq":3,"g":"Ληστής 2","roles":["ΛΗΣΤΗΣ 2"],"h":"Άλλο άτομο από τον Κοσμά","t":"Κρατάει τη μάσκα σε όλη τη σκηνή, με άλλη φωνή και άλλο σώμα. Ο Ληστής 2 πιο βαρύς και αργός, ο Κοσμάς νευρικός και γρήγορος."},{"date":"2026-12-02","seq":3,"g":"Ληστής 2","roles":["ΛΗΣΤΗΣ 2"],"h":"Η αίτηση","t":"Πάει στο γραφείο της Φαίης και σημειώνει για λίγο. Μετά κάθεται εκεί και παρακολουθεί όλη την υπόλοιπη σκηνή, χωρίς να κάνει τίποτα."},{"date":"2026-12-02","seq":3,"g":"Ληστής 2","roles":["ΛΗΣΤΗΣ 2"],"h":"Blackout","t":"Λέει «Επιτέλους!» και τρέχει μέσα μαζί με τους άλλους."},{"date":"2026-12-02","seq":3,"g":"Σκιαδάς","roles":["Μ. ΣΚΙΑΔΑΣ"],"h":"Status","t":"Άλλο με τη Φαίη, άλλο με τον Σαρρή."},{"date":"2026-12-02","seq":3,"g":"Σκιαδάς","roles":["Μ. ΣΚΙΑΔΑΣ"],"h":"«Ασφαλές...; Τα λέμε, Σαρρή»","t":"Μετά το «υπερασφαλής» μπαίνουν Φαίη, Τάκης και Βασίλης. Δείχνει ξάφνιασμα πριν το πει."}];
 const DIRECTOR = 'ΣΚΗΝΟΘΕΤΗΣ';
 // ── διανομή: ό,τι εξαρτάται από το «ποιος παίζει τι» ξαναχτίζεται από εδώ
@@ -471,7 +486,8 @@ let deck = [];
 // ── πλαίσιο: καρτέλες και ηθοποιός
 document.getElementById('badge').textContent = D.meta.edition.replace(/^Κείμενο παράστασης · /, '');
 function frame() {
-  document.getElementById('nav').innerHTML = TABS.map(([id, g, t]) =>
+  document.getElementById('set-btn').setAttribute('aria-current', S.tab === 'settings' ? 'page' : 'false');
+  document.getElementById('nav').innerHTML = TABS.filter(t => t[0] !== 'settings').map(([id, g, t]) =>
     `<button data-tab="${id}"${S.tab === id ? ' aria-current="page"' : ''}><u aria-hidden="true">${g}</u>${t}</button>`).join('');
   const a = actorBy[S.actor];
   document.getElementById('identity').innerHTML = `<label for="actor">Ηθοποιός</label>
@@ -491,7 +507,7 @@ function render() {
   frame();
   const v = VIEWS[S.tab] || VIEWS.home;
   app.innerHTML = v();
-  document.getElementById('identity').style.display = S.tab === 'notes' ? 'none' : '';
+  document.getElementById('identity').style.display = S.tab === 'notes' || S.tab === 'settings' ? 'none' : '';
   (BIND[S.tab] || (() => {}))();
   bindCommon();
 }
@@ -1478,6 +1494,33 @@ BIND.notes = () => {
     document.getElementById('imp-no').onclick = () => { document.getElementById('imp-confirm').innerHTML = ''; e.target.value = ''; };
   };
 };
+
+// ── ρυθμίσεις
+const APP_MODE = ['standalone', 'fullscreen'].some(m => matchMedia('(display-mode: ' + m + ')').matches) || navigator.standalone === true;
+let rotState = '';
+async function applyRot(tap) {
+  const o = screen.orientation;
+  if (!APP_MODE || !o || !o.lock) { rotState = 'none'; return; }
+  const want = S.rot ? 'any' : 'portrait';
+  try { await o.lock(want); rotState = 'ok'; return; } catch (e) { rotState = 'fail'; }
+  // κάποια κινητά το επιτρέπουν μόνο σε πλήρη οθόνη, και αυτή ανοίγει μόνο με πάτημα
+  if (S.rot && tap && document.documentElement.requestFullscreen) {
+    try { await document.documentElement.requestFullscreen({ navigationUI: 'show' }); await o.lock(want); rotState = 'ok'; } catch (e) { rotState = 'fail'; }
+  } else if (!S.rot && document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) {} }
+}
+VIEWS.settings = () => head('Ρυθμίσεις') + `<div class="panel"><h2>Οθόνη</h2>
+  <label class="set-l"><input type="checkbox" id="set-rot"${S.rot ? ' checked' : ''}><span><b>Αυτόματη περιστροφή</b><br><span class="small">Χωρίς αυτή την επιλογή η εφαρμογή μένει πάντα κατακόρυφη. Ισχύει για αυτή τη συσκευή.</span></span></label>
+  <p class="small" id="set-msg" aria-live="polite" style="margin:10px 0 0"></p></div>`;
+BIND.settings = () => {
+  const msg = () => { const m = document.getElementById('set-msg'); if (m) m.textContent = rotState === 'none' ? 'Δουλεύει στην εγκατεστημένη εφαρμογή σε Android. Σε iPhone και σε απλό browser ισχύει το κλείδωμα περιστροφής του κινητού.' : rotState === 'fail' && S.rot ? 'Αυτό το κινητό δεν επιτρέπει την αλλαγή από την εφαρμογή.' : ''; };
+  document.getElementById('set-rot').onchange = e => { S.rot = e.target.checked; save(); applyRot(true).then(msg); };
+  msg();
+};
+document.getElementById('set-btn').onclick = () => go(S.tab === 'settings' ? 'home' : 'settings');
+document.getElementById('nav-btn').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+addEventListener('pageshow', () => applyRot());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) applyRot(); });
+addEventListener('pointerup', () => { if (S.rot && rotState === 'fail') applyRot(true); });
 
 // ── εκκίνηση
 const fromHash = () => { const h = location.hash.slice(1); if (TABS.some(t => t[0] === h)) S.tab = h; };
