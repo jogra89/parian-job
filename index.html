@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="9d20e9dd1409adbe"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="6e96010797d930a8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -332,7 +332,8 @@ table.cal td{vertical-align:middle}table.cal tr.we td{background:var(--grey)}tab
 .rn-new{background:var(--orange);font-size:12px;vertical-align:middle;margin-left:6px}
 .rn-wait{margin:-4px 0 14px;align-items:center}
 .nav-new{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border:2px solid var(--ink);border-radius:999px;background:var(--red);color:#fff;font-size:11px;line-height:15px;text-align:center}
-.new-card{background:#ffe1dc}
+.new-card{background:#ffe1dc}.pdf-card{background:var(--blue-wash)}
+a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
 .rn-gag,.gag-t{background:#ece2ff;cursor:pointer;font-family:inherit}.gag-t{font-size:12.5px;padding:4px 10px}
 .gag-toc{margin:0 0 14px}.pill.gag-bad{background:var(--orange)}
 .gag.flash{outline:4px solid var(--orange)}
@@ -620,8 +621,10 @@ VIEWS.home = () => {
   const fresh = a ? RNOTES.filter(x => isNew(x, a.name) && forPerson(x, a.name)) : [], fd = [...new Set(fresh.map(x => x.date))].sort();
   const newCard = fresh.length ? `<div class="card new-card"><div class="tiny">Νέες σημειώσεις για σένα</div><div class="number">${fresh.length}</div>
       <div class="small">${fd.map(noteDate).join(' · ')}</div><div class="row" style="margin-top:10px"><button class="btn blue" id="home-new">Διάβασέ τες</button></div></div>` : '';
+  const pdfCard = pdfLatest().length ? `<div class="card pdf-card"><div class="tiny">Το κείμενο σε PDF</div><p class="small" style="margin:4px 0 10px">Έγχρωμο, για διάβασμα ή εκτύπωση. Νέα έκδοση μετά από κάθε αλλαγή στο κείμενο.</p>
+      <div class="row">${pdfLatest().map(p => pdfBtn(p, 'blue')).join('')}</div></div>` : '';
   return head('Η πρόβα ξεκινά.', `${esc(D.meta.genre)} · ${esc(D.meta.company)}`) +
-    `<div class="grid">${newCard}${mineCard}
+    `<div class="grid">${newCard}${mineCard}${pdfCard}
       <div class="card orange">${homeAway()}<div class="row"><button class="btn" data-go="plan">Απουσίες</button><button class="btn" data-go="read">Ανάγνωση</button></div></div>
       <div class="card blue"><div class="tiny">Σκηνές</div><div class="number">${D.scenes.length}</div><div class="small">~${Math.round(D.meta.pages)} σελίδες Final Draft</div></div>
       <div class="card"><div class="tiny">Ατάκες</div><div class="number">${num(speeches.length)}</div><div class="small">${num(D.cast.total)} λέξεις διαλόγου</div></div>
@@ -634,12 +637,16 @@ VIEWS.home = () => {
         <button class="go" data-go="script" data-scene="${s.seq}">Κείμενο</button></div>`; }).join('')}</div></div>`;
 };
 
+// ── το κείμενο σε PDF (φτιάχνεται με tools/make_pdf.js, ανεβαίνει στον φάκελο pdf/). Το νεότερο ανά πράξη μπαίνει πρώτο στη λίστα.
+const PDFS = [{ act: 'Α', date: '2026-12-08', pages: 38, file: 'pdf/26.12.08 - The Parian Job - Πράξη Α.pdf' }];
+const pdfLatest = () => ['Α', 'Β'].map(a => PDFS.find(p => p.act === a)).filter(Boolean);
+const pdfBtn = (p, cls) => `<a class="btn ${cls || ''}" href="${encodeURI(p.file)}" target="_blank" rel="noopener">📄 Πράξη ${p.act} · ${dOf(p.date).getDate()}/${dOf(p.date).getMonth() + 1}${p.pages ? ` · ${p.pages} σελ.` : ''}</a>`;
 BIND.home = () => { const b = document.getElementById('home-new'); if (b) b.onclick = () => { S.nActor = S.actor; S.nNew = true; S.nDate = ''; S.nScene = 0; S.nRole = ''; NOPEN = ''; go('notes'); }; };
 VIEWS.script = () => head('Το κείμενο') +
   `<div class="row"><select class="field" id="scene" aria-label="Σκηνή">${sceneOpts(S.scene)}</select>
     <button class="btn" id="prev" aria-label="Προηγούμενη σκηνή">←</button><button class="btn" id="next" aria-label="Επόμενη σκηνή">→</button>
     <label class="chk"><input type="checkbox" id="only"${S.only ? ' checked' : ''}${S.actor ? '' : ' disabled'}> Μόνο οι ατάκες μου</label><label class="chk"><input type="checkbox" id="subs-t"${S.subs ? ' checked' : ''}> Υπο-σκηνές (1α, 1β…)</label>
-    <button class="btn" id="aa-" aria-label="Μικρότερα γράμματα">A−</button><button class="btn" id="aa+" aria-label="Μεγαλύτερα γράμματα">A+</button></div>
+    <button class="btn" id="aa-" aria-label="Μικρότερα γράμματα">A−</button><button class="btn" id="aa+" aria-label="Μεγαλύτερα γράμματα">A+</button>${pdfLatest().map(p => pdfBtn(p)).join('')}</div>
   <div class="row"><input class="field" id="q" type="search" placeholder="Αναζήτηση σε όλο το έργο" aria-label="Αναζήτηση σε όλο το έργο" style="flex:1 1 260px"></div>
   <div class="hits" id="hits" hidden></div><div id="sheet"></div>
   <div class="row botnav"><button class="btn" id="prev2">← Προηγούμενη σκηνή</button><button class="btn blue" id="next2">Επόμενη σκηνή →</button><button class="btn" id="top2">↑ Πάνω</button></div>`;
