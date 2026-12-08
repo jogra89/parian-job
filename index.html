@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="5d04e8f313a2945d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="9d20e9dd1409adbe"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -530,6 +530,9 @@ const sceneList = q => { const out = []; let run = [];
   const flush = () => { if (run.length) out.push(run.length === 1 ? String(run[0]) : run[0] + '–' + run[run.length - 1]); };
   q.forEach(x => { if (run.length && x === run[run.length - 1] + 1) run.push(x); else { flush(); run = [x]; } }); flush(); return out.join(', '); };
 const fmtSec = s => s < 60 ? s + '″' : Math.floor(s / 60) + '′' + (s % 60 ? ' ' + String(s % 60).padStart(2, '0') + '″' : '');
+// εκτιμήσεις χρόνου (αλλαγές ρόλων): στρογγυλεμένες προς τα κάτω, για να μην υπόσχονται ποτέ περισσότερο χρόνο απ' όσο υπάρχει
+// κάτω από 1′ ανά 5″ · ως 3′ ανά 15″ · ως 10′ ανά 30″ · μετά ανά λεπτό
+const fmtEst = s => { if (s < 5) return '<5″'; const st = s < 60 ? 5 : s < 180 ? 15 : s < 600 ? 30 : 60; return fmtSec(Math.floor(s / st) * st); };
 const speeches = D.scenes.flatMap(s => s.blocks.filter(b => b.k === 's').map(b => ({ s, b })));
 const isMine = b => b.k === 's' && S.actor && b.actors.includes(S.actor);
 const mineAll = () => speeches.filter(x => isMine(x.b));
@@ -1678,7 +1681,7 @@ BIND.scenes = () => {
   draw();
   document.getElementById('sc').onchange = e => { S.scene = +e.target.value; save(); render(); };
 };
-function lvl(m) { return `<span class="lvl ${m.level}">${m.level === 'interval' ? 'στο διάλειμμα' : m.level === 'clash' ? 'μιλούν μαζί' : '~' + fmtSec(m.sec)}</span>`; }
+function lvl(m) { return `<span class="lvl ${m.level}">${m.level === 'interval' ? 'στο διάλειμμα' : m.level === 'clash' ? 'μιλούν μαζί' : '~' + fmtEst(m.sec)}</span>`; }
 const isFast = m => m.level === 'clash' || m.level === 'tight' || m.level === 'quick';
 function moveHTML(a, m) { return `<div class="row">${pill(a)}<span>Σκ. ${m.fromSeq}${m.toSeq !== m.fromSeq ? '→' + m.toSeq : ''} · ${esc(m.from)} → ${esc(m.to)}</span>${lvl(m)}</div>`; }
 
@@ -1721,7 +1724,7 @@ function castWarnings() {
   const free = D.cast.roles.filter(r => !r.actor && !r.off);
   if (free.length) out.push(`<b>Χωρίς ηθοποιό:</b> ${esc(free.map(r => r.role).join(', '))}`);
   D.actors.forEach(a => (D.costume[a.name] || []).filter(m => m.level === 'clash' || m.level === 'tight').forEach(m =>
-    out.push(`<b>${esc(a.name)} · Σκ. ${m.fromSeq}${m.toSeq !== m.fromSeq ? '→' + m.toSeq : ''}</b> — ${esc(m.from)} → ${esc(m.to)}: ${m.level === 'clash' ? 'οι δύο ρόλοι μιλούν μαζί, δεν γίνεται με έναν ηθοποιό' : 'μόνο ~' + fmtSec(m.sec) + ' ανάμεσα'}`)));
+    out.push(`<b>${esc(a.name)} · Σκ. ${m.fromSeq}${m.toSeq !== m.fromSeq ? '→' + m.toSeq : ''}</b> — ${esc(m.from)} → ${esc(m.to)}: ${m.level === 'clash' ? 'οι δύο ρόλοι μιλούν μαζί, δεν γίνεται με έναν ηθοποιό' : 'μόνο ~' + fmtEst(m.sec) + ' ανάμεσα'}`)));
   return out;
 }
 BIND.roles = () => {
