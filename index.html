@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="046ffe14cddf7560"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="c2aa397103a66c79"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -247,9 +247,8 @@ nav button{flex:1 1 auto}
 .nr-to{font-weight:700}.nr-t td{vertical-align:top}
 /* ── αντικείμενα: λίστα με εικόνες ── */
 .pph{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.pph img{height:160px;width:auto;max-width:100%;border:2px solid var(--ink);background:#fff;cursor:zoom-in}
-.pph.many img{width:92px;height:92px;object-fit:cover}
-.pph img.zoom,.pph.many img.zoom{width:min(100%,440px);height:auto;object-fit:contain;cursor:zoom-out}
+.pph img{width:120px;height:120px;object-fit:contain;border:2px solid var(--ink);background:#fff;cursor:zoom-in}
+.pph img.zoom{width:min(100%,440px);height:auto;object-fit:contain;cursor:zoom-out}
 /* ── σημειώσεις πρόβας ── */
 .rn-f{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}.rn-f label{display:grid;gap:4px;flex:1 1 180px;min-width:0}.rn-f select{width:100%}
 .rn-day>h2{margin:20px 0 10px}.rnl{list-style:none;margin:0 0 12px;padding:0}.rn{padding:9px 0;border-top:1px solid var(--ink)}.rn p{margin:0;line-height:1.5}.rn ol{margin:4px 0 0;padding-left:22px;line-height:1.5}.rn-who{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}.rn-who .pill{white-space:normal}
@@ -315,7 +314,7 @@ table.cal td{vertical-align:middle}table.cal tr.we td{background:var(--grey)}tab
 .nq-b b{font-size:clamp(24px,6vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .nq-b small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nq-e{font-size:40px;line-height:1.1}
-.nq-who{--qc:#ffd23f;--tilt:-2deg}.nq-where{--qc:#ff9fd0;--tilt:1.5deg}.nq-when{--qc:#8fe0ff;--tilt:-1deg}.nq-why{--qc:#a6f28f;--tilt:2deg}
+.nq-who{--qc:var(--paper);--tilt:-2deg}.nq-where{--qc:var(--paper);--tilt:1.5deg}.nq-when{--qc:var(--paper);--tilt:-1deg}.nq-why{--qc:var(--paper);--tilt:2deg}
 .nq-b:hover,.nq-b:focus-visible{transform:rotate(0) scale(1.04)}
 .nq-b:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .nq-b[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
@@ -476,7 +475,7 @@ function clean(raw) {
   const isA = a => D.actors.some(x => x.name === a), isR = r => D.cast.roles.some(x => x.role === r), keep = (o, ok) => Object.fromEntries(Object.entries(o || {}).filter(ok));
   s.cast = keep(s.cast, ([r, a]) => isR(r) && (a === '' || isA(a)));
   s.away = keep(s.away, ([a, v]) => isA(a) && v === true);
-  s.read = keep(s.read, ([r, a]) => isR(r) && (a === DIRECTOR || isA(a)));
+  s.read = keep(s.read, ([r, a]) => isR(r) && isA(a));
   const isP = n => isA(n) || ['ΓΙΑΓΚΟΣ', 'ΜΑΡΓΑΡΙΤΑ'].includes(n), isD = d => typeof d === 'string' && d.length === 10 && !isNaN(Date.parse(d));
   s.ov = keep(s.ov, ([d, o]) => isD(d) && o && typeof o === 'object'); for (const d in s.ov) s.ov[d] = keep(s.ov[d], ([n, v]) => isP(n) && typeof v === 'boolean');
   s.fut = Array.isArray(s.fut) ? s.fut.filter(f => f && typeof f.id === 'string' && isP(f.who) && isD(f.from) && isD(f.to) && f.to >= f.from) : [];
@@ -964,7 +963,7 @@ function bindPlanDay() {
 function readMap() {   // ρόλος → ποιος τον διαβάζει σήμερα ('' = κανείς)
   const away = awaySet(), m = {};
   D.cast.roles.forEach(r => { const o = S.read[r.role];
-    m[r.role] = o && (o === DIRECTOR || (actorBy[o] && !away.has(o))) ? o : r.actor && !away.has(r.actor) ? r.actor : ''; });
+    m[r.role] = o && actorBy[o] && !away.has(o) ? o : r.actor && !away.has(r.actor) ? r.actor : ''; });
   return m;
 }
 const PAIRS = (() => {   // πόσες φορές δύο ρόλοι μιλούν ο ένας αμέσως μετά τον άλλον (ή μαζί)
@@ -998,18 +997,18 @@ VIEWS.read = () => {
   const open = need.filter(r => !m[r.role]);
   const sel = r => { const cur = S.read[r.role] && m[r.role] === S.read[r.role] ? S.read[r.role] : '';
     const base = { ...m, [r.role]: '' };
-    return `<select class="field" data-read="${esc(r.role)}" aria-label="Ποιος διαβάζει: ${esc(r.role)}"><option value="">${need.includes(r) ? '— διαλέξτε —' : 'ο ίδιος · ' + esc(r.actor)}</option>${here.filter(n => n !== r.actor).concat(DIRECTOR).map(n => { const k = selfTalk(r.role, n, base);
+    return `<select class="field" data-read="${esc(r.role)}" aria-label="Ποιος διαβάζει: ${esc(r.role)}"><option value="">${need.includes(r) ? '— διαλέξτε —' : 'ο ίδιος · ' + esc(r.actor)}</option>${here.filter(n => n !== r.actor).map(n => { const k = selfTalk(r.role, n, base);
       return `<option value="${esc(n)}"${cur === n ? ' selected' : ''}>${esc(n)}${k ? ` · ${k}× απαντά στον εαυτό του` : ''}</option>`; }).join('')}</select>`; };
   const rrow = r => { const k = selfTalk(r.role, m[r.role], { ...m, [r.role]: '' });
     return `<div class="rd-row${need.includes(r) && !m[r.role] ? ' open' : ''}"><div class="rd-who"><b>${esc(r.role)}</b><span class="small">${r.actor ? (away.has(r.actor) ? `<span class="pill off">${esc(r.actor)}</span>` : pill(r.actor)) : 'χωρίς ηθοποιό'} · ${num(r.words)} λέξεις · ${r.speeches} ${r.speeches === 1 ? 'ατάκα' : 'ατάκες'} · Σκ. ${sceneList(r.scenes)}</span></div>
       <div class="rd-sel">${sel(r)}${k ? `<span class="small warn-t">⚠ ${k}× απαντά στον εαυτό του</span>` : ''}</div></div>`; };
   const loadOf = n => sp.filter(r => m[r.role] === n).reduce((x, r) => x + r.words, 0);
-  const extra = [...here, DIRECTOR].map(n => ({ n, rs: sp.filter(r => m[r.role] === n && r.actor !== n) })).filter(x => x.rs.length);
+  const extra = here.map(n => ({ n, rs: sp.filter(r => m[r.role] === n && r.actor !== n) })).filter(x => x.rs.length);
   const s = sceneBy[S.scene], here2 = [...new Set(s.blocks.filter(b => b.k === 's').flatMap(b => b.roles))].filter(r => m[r] !== actorOf(r));
   return head('Ανάγνωση', 'Για την πρόβα τραπεζιού: σημειώστε ποιος λείπει και μοιράστε τους ρόλους του σε όσους ήρθαν. Το κείμενο από κάτω χρωματίζεται με τον αναγνώστη της ημέρας.') + awayBar() +
     `<div class="panel"><div class="row"><h2 style="margin:0">Ρόλοι χωρίς αναγνώστη · ${open.length}/${need.length}</h2></div>
       ${need.length ? `<p class="small" style="margin:6px 0 10px">Οι ρόλοι όσων λείπουν (και όσοι δεν έχουν ακόμα ηθοποιό). Δίπλα σε κάθε όνομα: πόσες φορές θα έπρεπε να απαντήσει στον εαυτό του.</p>
-      <div class="row"><button class="btn blue" id="rd-auto">Αυτόματη μοιρασιά</button><button class="btn" id="rd-dir">Όλα ο σκηνοθέτης</button><button class="btn" id="rd-clear"${Object.keys(S.read).length ? '' : ' disabled'}>Καθαρισμός</button></div>
+      <div class="row"><button class="btn blue" id="rd-auto">Αυτόματη μοιρασιά</button><button class="btn" id="rd-clear"${Object.keys(S.read).length ? '' : ' disabled'}>Καθαρισμός</button></div>
       <div class="rd-list" style="margin-top:12px">${need.map(rrow).join('')}</div>` : `<p class="small" style="margin:6px 0 0">Όλοι οι ρόλοι με λόγια έχουν τον ηθοποιό τους εδώ. Πατήστε πάνω όποιον λείπει.</p>${Object.keys(S.read).length ? '<div class="row" style="margin-top:10px"><button class="btn" id="rd-clear">Καθαρισμός αλλαγών</button></div>' : ''}`}
       <details class="rd-more"${rest.some(r => S.read[r.role]) ? ' open' : ''}><summary>Αλλαγή αναγνώστη και σε άλλον ρόλο</summary><div class="rd-list" style="margin-top:10px">${rest.map(rrow).join('')}</div></details></div>
     <div class="panel"><h2>Σήμερα διαβάζουν</h2>${extra.length ? `<div class="list">${extra.map(x => `<div class="row"><span class="pill" style="--pc:${light(x.n)}">${esc(x.n)}</span><span>και ${x.rs.map(r => `<b>${esc(r.role)}</b>`).join(', ')}</span><span class="small push">σύνολο ${num(loadOf(x.n))} λέξεις</span></div>`).join('')}</div>` : '<p class="small">Καμία αλλαγή: ο καθένας διαβάζει τους ρόλους του.</p>'}
@@ -1030,7 +1029,6 @@ BIND.read = () => {
   app.querySelectorAll('[data-read]').forEach(x => x.onchange = () => { if (x.value) S.read[x.dataset.read] = x.value; else delete S.read[x.dataset.read]; save(); render();
     const e = [...app.querySelectorAll('[data-read]')].find(y => y.dataset.read === x.dataset.read); if (e) e.focus({ preventScroll: true }); });
   on('rd-auto', () => { autoRead(); save(); render(); });
-  on('rd-dir', () => { const m = readMap(); speaking().forEach(r => { if (!m[r.role]) S.read[r.role] = DIRECTOR; }); save(); render(); });
   on('rd-clear', () => { S.read = {}; save(); render(); });
   on('rd-copy', () => copyText(readText(readMap()), 'rd-box', 'rd-msg'));
   const sc = n => { S.scene = n; save(); render(); document.getElementById('rd-scene').scrollIntoView({ block: 'start' }); scrollBy(0, -150); };
@@ -1390,7 +1388,7 @@ function notesView() {
   const on = S.nDate || S.nScene || S.nActor || S.nRole, n = on ? RNOTES.filter(noteHit).length : 0, open = NQ.find(q => q[0] === NOPEN);
   const P = S.nActor && S.nActor !== '*' ? S.nActor : S.nActor ? '' : S.actor, fresh = newFor(P), wait = scWaiting().length;   // το σήμα: για όποιον διαλέχτηκε, αλλιώς για τον ηθοποιό της συσκευής
   return `<div class="nq" role="group" aria-label="Ποιες σημειώσεις να φανούν">${NQ.map(([k, t, e]) => { const v = nqVal(k), bd = k === 'who' && fresh ? `<span class="nq-badge">${fresh} ${fresh === 1 ? 'νέα' : 'νέες'}${S.nActor ? '' : ' για ' + esc(P)}</span>` : '';
-      return `<button class="nq-b nq-${k}${v ? ' set' : ''}" data-nq="${k}" aria-expanded="${NOPEN === k}"${NOPEN === k ? ' aria-controls="nq-pick"' : ''}>${bd}<span class="nq-e" aria-hidden="true">${e}</span><b>${t}</b><small>${v ? esc(v) : 'πάτα με'}</small></button>`; }).join('')}</div>
+      return `<button class="nq-b nq-${k}${v ? ' set' : ''}" data-nq="${k}" aria-expanded="${NOPEN === k}"${NOPEN === k ? ' aria-controls="nq-pick"' : ''}>${bd}<b>${t}</b><small>${v ? esc(v) : 'πάτα με'}</small></button>`; }).join('')}</div>
     ${wait ? `<div class="row rn-wait"><span class="pill rn-sc wait">✎ ${wait} ${wait === 1 ? 'αλλαγή περιμένει' : 'αλλαγές περιμένουν'} να μπουν στο κείμενο</span><button class="go" data-go="todo">Δες τες</button></div>` : ''}
     ${open ? `<div class="panel nq-pick" id="nq-pick"><label class="tiny" for="nq-sel">${open[3]}</label><select class="field" id="nq-sel">${nqOpts(open[0])}</select></div>` : ''}
     ${on ? `<div class="row nq-st"><span class="small" aria-live="polite">${n} ${n === 1 ? 'σημείωση' : 'σημειώσεις'}</span>${S.nActor && S.nActor !== '*' ? `<label class="chk"><input type="checkbox" id="n-new"${S.nNew ? ' checked' : ''}> Μόνο τα νέα (${newFor(S.nActor)})</label>${newFor(S.nActor) ? '<button class="btn" id="n-seen">✓ Τα διάβασα</button>' : ''}` : ''}<button class="btn push" id="n-clear">Από την αρχή</button></div>${notesList()}`
@@ -1844,20 +1842,20 @@ BIND.props = () => {
 
 // ── «Βγαίνουν με αναπλήρωση» (7/12/2026): ποιος διαβάζει τους ρόλους όσων λείπουν.
 // Ένας αναγνώστης για κάθε ρόλο όλη τη μέρα, κατά προτίμηση κάποιος που δεν παίζει στα κομμάτια όπου χρειάζεται.
-// Ό,τι έχει οριστεί ήδη στην «Ανάγνωση» μετράει πρώτο. Αλλιώς ο σκηνοθέτης, αν όλοι οι παρόντες παίζουν εκεί.
+// Ό,τι έχει οριστεί ήδη στην «Ανάγνωση» μετράει πρώτο. Ο σκηνοθέτης δεν διαβάζει (8/12): αν όλοι παίζουν εκεί, ο λιγότερο φορτωμένος, με προειδοποίηση.
 const DIR_T = 'ο σκηνοθέτης';
-const readerName = n => n === DIRECTOR ? DIR_T : n;
+const readerName = n => n || 'κανείς (δεν ήρθε κανείς)';
 function nearReaders(near, away) {
   const m = readMap(), here = D.actors.map(a => a.name).filter(n => !away.has(n));
   const need = {};   // ρόλος → { r, a, ps: [κομμάτια], sp }
   near.forEach(p => p.miss.forEach(x => x.rs.forEach(r => { const y = need[r] = need[r] || { r, a: x.a, ps: [], sp: 0 };
     y.ps.push(p); y.sp += (p.u.sr[r] || {}).sp || 0; })));
-  const load = Object.fromEntries(here.concat(DIRECTOR).map(n => [n, 0])), out = {};
+  const load = Object.fromEntries(here.map(n => [n, 0])), out = {};
   Object.values(need).sort((a, b) => b.sp - a.sp).forEach(y => {
     let n = m[y.r] && m[y.r] !== y.a ? m[y.r] : '', from = n ? 'read' : '';
     if (!n) {   // κόστος: κάθε κομμάτι όπου παίζει κι ο ίδιος βαραίνει πολύ· μετά, όσα έχει ήδη να διαβάσει
-      const cost = c => c === DIRECTOR ? 900 + 10 * load[c] : 1000 * y.ps.filter(p => p.cast.includes(c)).length + 10 * load[c];
-      n = here.concat(DIRECTOR).reduce((best, c) => cost(c) < cost(best) ? c : best, DIRECTOR); }
+      const cost = c => 1000 * y.ps.filter(p => p.cast.includes(c)).length + 10 * load[c];
+      n = here.reduce((best, c) => !best || cost(c) < cost(best) ? c : best, ''); }
     if (load[n] !== undefined) load[n] += y.sp;
     out[y.r] = { ...y, n, from, busy: y.ps.filter(p => p.cast.includes(n)).map(p => p.u.key) };
   });
@@ -1866,14 +1864,14 @@ function nearReaders(near, away) {
 function nearSection(near, away) {
   if (!near.length) return '';
   const rd = nearReaders(near, away), list = Object.values(rd), open = list.filter(x => x.from !== 'read');
-  const who = x => `${x.n === DIRECTOR ? `<span class="pill" style="--pc:${light(DIRECTOR)}">${DIR_T}</span>` : pill(x.n)}${x.busy.length ? ` <span class="small warn-t">παίζει κι ο ίδιος στο ${x.busy.join(', ')}</span>` : ''}${x.from === 'read' ? ' <span class="small">(από την Ανάγνωση)</span>' : ''}`;
+  const who = x => `${x.n ? pill(x.n) : '<span class="small">κανείς</span>'}${x.busy.length ? ` <span class="small warn-t">παίζει κι ο ίδιος στο ${x.busy.join(', ')}</span>` : ''}${x.from === 'read' ? ' <span class="small">(από την Ανάγνωση)</span>' : ''}`;
   const row = p => `<div class="item"><div class="item-body"><strong>${esc(unitName(p.u))}</strong>
       <div class="meta"><span>~${pg(p.u.pages)} σελ.</span>${p.here.map(pill).join('')}</div>
       <div class="nr">${p.miss.flatMap(m => m.rs.map(r => { const sp = (p.u.sr[r] || {}).sp || 0, x = rd[r];
-        return `<div class="nr-row"><span><b>${esc(r)}</b> <span class="pill off">${esc(m.a)}</span> <span class="small">${sp ? `${sp} ${sp === 1 ? 'ατάκα' : 'ατάκες'}` : 'βουβός ρόλος'}</span></span><span class="nr-to">→ ${sp ? 'διαβάζει' : 'τον κάνει'} ${x.n === DIRECTOR ? DIR_T : `<b>${esc(x.n)}</b>`}</span></div>`; })).join('')}</div></div>
+        return `<div class="nr-row"><span><b>${esc(r)}</b> <span class="pill off">${esc(m.a)}</span> <span class="small">${sp ? `${sp} ${sp === 1 ? 'ατάκα' : 'ατάκες'}` : 'βουβός ρόλος'}</span></span><span class="nr-to">→ ${sp ? 'διαβάζει' : 'τον κάνει'} <b>${esc(readerName(x.n))}</b></span></div>`; })).join('')}</div></div>
       <button class="go" data-go="script" data-scene="${p.s.seq}"${p.u.from != null ? ` data-n="${p.u.from}"` : ''}>Κείμενο</button></div>`;
   return `<h2 style="margin-top:22px">Βγαίνουν με αναπλήρωση · ${near.length}</h2>
-    <p class="small" style="margin:-6px 0 10px">Λείπουν μόνο μικροί ρόλοι (ως το 10% των λόγων του κομματιού) ή βουβοί. Πρόταση για το ποιος τους διαβάζει: ένας για κάθε ρόλο όλη τη μέρα, κατά προτίμηση κάποιος που δεν παίζει στο κομμάτι.</p>
+    <p class="small" style="margin:-6px 0 10px">Λείπουν μόνο μικροί ρόλοι (ως το 10% των λόγων του κομματιού) ή βουβοί. Πρόταση για το ποιος τους διαβάζει: ένας ηθοποιός για κάθε ρόλο όλη τη μέρα, κατά προτίμηση κάποιος που δεν παίζει στο κομμάτι.</p>
     <div class="panel"><h3 style="margin-top:0">Ποιος διαβάζει</h3><div class="tablewrap"><table class="nr-t"><thead><tr><th>Ρόλος</th><th>Λείπει</th><th>Διαβάζει</th><th>Πού</th></tr></thead><tbody>${list.map(x =>
       `<tr><td><b>${esc(x.r)}</b></td><td><span class="pill off">${esc(x.a)}</span></td><td>${who(x)}</td><td>${x.ps.map(p => p.u.key).join(', ')}<br><span class="small">${x.sp ? `${x.sp} ${x.sp === 1 ? 'ατάκα' : 'ατάκες'}` : 'βουβός ρόλος'}</span></td></tr>`).join('')}</tbody></table></div>
       ${open.length ? `<div class="row" style="margin-top:10px"><button class="btn blue" id="near-apply">Να μπουν στην «Ανάγνωση»</button><span class="small" id="near-msg" aria-live="polite">Το κείμενο χρωματίζεται με τον αναγνώστη της ημέρας.</span></div>` : ''}</div>
@@ -1882,7 +1880,7 @@ function nearSection(near, away) {
 function bindNear() {
   const b = document.getElementById('near-apply'); if (!b) return;
   b.onclick = () => { const away = awaySet(), rd = nearReaders(planFor(away).filter(p => p.status === 'near'), away);
-    Object.values(rd).forEach(x => { if (x.from !== 'read' && x.sp) S.read[x.r] = x.n; }); save(); render(); };
+    Object.values(rd).forEach(x => { if (x.from !== 'read' && x.sp && x.n) S.read[x.r] = x.n; }); save(); render(); };
 }
 const nearLine = (p, rd) => p.miss.flatMap(m => m.rs.map(r => { const sp = (p.u.sr[r] || {}).sp || 0;
   return `${r} (${m.a}${sp ? ` · ${sp} ${sp === 1 ? 'ατάκα' : 'ατάκες'}` : ' · βουβός'}) → ${readerName(rd[r].n)}`; })).join(' · ');
