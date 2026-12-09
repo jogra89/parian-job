@@ -9,7 +9,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.endsWith('/version.json') || u.searchParams.has('fresh')) return;   // always from the internet
   const key = r.mode === 'navigate' ? './' : r;
-  if (u.pathname.includes('/refs/')) {   // the «how it should look» pictures: from the internet the first time, then from the saved copy (also offline)
+  if (/\/(refs|img|assets|sounds)\//.test(u.pathname)) {   // pictures and sounds (separate files, names with ?v=<hash>): from the internet the first time, then from the saved copy (also offline)
     e.respondWith(caches.open(C).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }))));
     return;
   }
