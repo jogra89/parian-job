@@ -1,9 +1,0 @@
-{
-  "name": "parian-job-tools",
-  "private": true,
-  "description": "Builds the PDF of an act: node tools/make_pdf.js --act 1 --date 2026.12.08 (needs Playwright with Chromium already installed)",
-  "dependencies": {
-    "@fontsource/literata": "^5.3.1",
-    "@fontsource/noto-sans-display": "^5.3.1"
-  }
-}
