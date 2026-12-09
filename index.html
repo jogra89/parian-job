@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="27bf4a689b91e8d0"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="c79a38e672969ec0"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -85,7 +85,6 @@ h1,h2,h3{text-wrap:balance}
 nav{display:flex;gap:5px;overflow-x:auto;padding-block:0 9px;scrollbar-width:thin}
 nav button{flex:0 0 auto;white-space:nowrap;border:2px solid var(--ink);padding:9px 12px;font-weight:900;font-size:13px;min-height:42px}
 nav button[aria-current="page"]{background:var(--blue)}
-nav button u{text-decoration:none;font-weight:400;margin-right:5px}
 
 .wrap{max-width:1150px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 90px}
 
@@ -251,12 +250,6 @@ nav button{flex:1 1 auto}
 .icobtn{display:inline-block;border:2px solid var(--ink);min-width:40px;min-height:40px;padding:0 8px;font-weight:900;font-size:18px;line-height:1}
 .icobtn[aria-current="page"],.icobtn[aria-pressed="true"]{background:var(--blue)}
 .set-l{display:flex;gap:12px;align-items:flex-start;cursor:pointer;line-height:1.45}.set-l input{width:26px;height:26px;flex:none;margin:0}
-@media (max-width:899px){
-  .top,.top-in{display:contents}
-  .brandrow{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:3px solid var(--ink);padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
-  nav{padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--ink)}
-  nav button{font-size:11.5px;padding:6px 8px;min-height:40px}
-}
 .subnav{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 -6px}
 .subnav button{flex:0 1 auto;border:2px solid var(--ink);padding:6px 12px;min-height:40px;font-weight:900;font-size:13px}
 .subnav button[aria-current="page"]{background:var(--ink);color:var(--paper)}
@@ -363,7 +356,7 @@ a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:
 .nq-badge{position:absolute;top:-12px;right:-10px;z-index:1;max-width:calc(100% + 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;letter-spacing:.02em;transform:rotate(5deg);box-shadow:2px 2px 0 var(--ink)}
 .tick{display:inline-flex;align-items:center;gap:5px;margin-left:auto;cursor:pointer}.tick input{width:20px;height:20px;margin:0;accent-color:var(--ok)}.tick input:disabled{cursor:not-allowed}.tick.on .small{color:var(--ok);font-weight:800}
 /* ── κοινά τσεκ, λίστες, συντελεστές ── */
-.tk-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.pill.own{background:var(--ok);color:var(--paper)}
+.tk-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:24px 0 0}.pill.own{background:var(--ok);color:var(--paper)}
 .pill.big{font-size:13px;padding:4px 10px}.pill.new{background:var(--orange-wash);font-size:10px}
 .item input[type=checkbox]:disabled{cursor:not-allowed}
 .seg{display:flex;gap:8px;margin:0 0 14px}
@@ -391,7 +384,7 @@ a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:
 .c2c.mv .c2c-k{background:#fffbe6}.c2c.sfx .c2c-k{background:var(--orange)}.c2c.lx .c2c-k{background:var(--blue)}
 .c2c-t{flex:1;line-height:1.45}.c2c-row .go{flex:0 0 auto}
 @media print{
-  .top,.brandrow,nav,.tabbar,.drawer,.noprint,.botnav{display:none!important}
+  .top,.brandrow,nav,.drawer,.noprint,.botnav{display:none!important}
   .wrap{padding:0;max-width:none}
   body{font-size:11px}
   .sheetpg{border:0;padding:0;margin:0;break-after:page;font-size:10.5px}
@@ -436,29 +429,17 @@ ul.clean{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 @media (max-width:520px){.number{font-size:42px}.seg span{display:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-/* ── 9/12/2026: κάτω μπάρα στο κινητό, ηθοποιός πάνω δεξιά, «Περισσότερα», νέες σελίδες, σκοτεινό θέμα ── */
+/* ── 9/12/2026: ηθοποιός πάνω δεξιά, νέες σελίδες, σκοτεινό θέμα ── */
 .brandrow{gap:8px}
 .who-chip{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);min-height:40px;padding:0 10px;font-weight:900;font-size:14px;max-width:min(46vw,260px);min-width:0}
 .who-chip .sw{width:16px;height:16px;border:2px solid var(--ink);flex:none}
 .who-chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tabbar{display:none}
 @media (max-width:899px){
-  nav#nav{display:none}
   .brand{font-size:18px}
-  #dark-btn,#set-btn,.who-chip .car{display:none}
+  #dark-btn,.who-chip .car{display:none}
   .who-chip{padding:0 8px;gap:6px}
-  .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:3px solid var(--ink);
-    padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
-  .tabbar button{border:0;border-left:2px solid var(--ink);display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;padding:4px 0;font-size:10px;letter-spacing:-.02em;font-weight:800;position:relative;min-width:0}
-  .tabbar button:first-child{border-left:0}
-  .tabbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tabbar button u{text-decoration:none;font-size:20px;line-height:1;font-weight:400}
-  .tabbar button[aria-current="page"]{background:var(--blue)}
-  .tabbar .nav-new{position:absolute;top:3px;left:calc(50% + 6px);margin:0}
-  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-  html.rf-open .tabbar,html.drawer-open .tabbar{visibility:hidden}
 }
-@media (max-width:359px){.brand{font-size:16px}.who-chip{font-size:13px;padding:0 6px}.tabbar button{font-size:9.5px}}
+@media (max-width:359px){.brand{font-size:16px}.who-chip{font-size:13px;padding:0 6px}}
 html.drawer-open{overflow:hidden}
 .drawer{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .drawer[hidden]{display:none}
@@ -467,15 +448,6 @@ html.drawer-open{overflow:hidden}
 .dr-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:3px solid var(--ink)}
 .dr-top b{font-size:18px}
 .dr-body{overflow:auto;padding:14px;overscroll-behavior:contain}
-.more-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
-.more-c{border:2px solid var(--ink);display:flex;flex-direction:column}
-.more-h{border:0;text-align:left;padding:10px;font-weight:900;font-size:15px;min-height:46px}
-.more-h u{text-decoration:none;font-weight:400;margin-right:6px}
-.more-h[aria-current="page"]{background:var(--blue)}
-.more-s{display:grid;border-top:2px solid var(--ink)}
-.more-s button{border:0;border-top:1px solid #d7d7d2;text-align:left;padding:8px 10px;font-size:14px;min-height:40px}
-.more-s button:first-child{border-top:0}
-.more-s button[aria-current="page"]{background:var(--ink);color:var(--paper)}
 .who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
 .who-grid .cast-card{min-height:64px}
 .who-grid .cast-card[aria-pressed="true"]{outline:4px solid var(--blue);outline-offset:2px}
@@ -507,7 +479,7 @@ html.drawer-open{overflow:hidden}
 .cue-in b{color:var(--ink)}
 .cue-in i{display:block;margin-top:2px}
 /* Αρχική: για την πρόβα */
-.today{margin:0 0 16px;border-left:10px solid var(--pc,var(--ink))}
+.today{margin:12px 0 0;border-left:10px solid var(--pc,var(--ink))}
 .today-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .today-h b{font-size:20px}
 .today-g{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:10px}
@@ -522,7 +494,6 @@ html.drawer-open{overflow:hidden}
 .prm-s{display:flex;flex-direction:column;gap:2px;padding:12px}
 .prm-s .small{flex:1}
 .prm-go{margin-top:8px;align-self:flex-start}
-.more-g{align-items:start}
 .prm-h{margin:20px 0 8px;font-size:16px}
 /* Στήσιμο & αλλαγές */
 .pre-t{margin-top:26px}
@@ -560,20 +531,35 @@ html.drawer-open{overflow:hidden}
   html.dark img,html.dark #rf-box{filter:invert(1) hue-rotate(180deg)}
   html.dark #rf-box img{filter:none}
 }
-@media (min-width:900px){nav button{padding:8px 10px;font-size:13px}nav button u{display:none}}
-@media (max-width:899px){.subnav{gap:4px;margin-top:10px}.subnav button{font-size:12px;padding:5px 9px;min-height:36px}}
+/* ── 9/12/2026 (β): οι ενότητες πάνω, σε σειρές, με κεφαλαία· η κεφαλίδα κρύβεται όταν κατεβαίνεις και ξαναβγαίνει όταν
+   ανεβαίνεις (04-frame.js). Οι τίτλοι σελίδων και ενοτήτων με κεφαλαία (lang="el": χωρίς τόνους). ── */
+.top{transition:transform .2s ease}
+.top.hid{transform:translateY(calc(-100% - env(safe-area-inset-top,0px)))}
+.top:has(:focus-visible){transform:none}
+nav{gap:6px}
+nav button{position:relative;text-transform:uppercase;letter-spacing:.03em;font-size:13px;padding:8px 12px;min-height:42px}
+nav .nav-new{position:absolute;top:-8px;right:-6px;margin:0;z-index:1}   /* το σήμα στη γωνία: δεν φαρδαίνει το κουμπί */
+h1,h2{text-transform:uppercase}
+@media (max-width:899px){
+  .brandrow{padding-block:8px}
+  nav{gap:5px;padding-block:0 8px}
+  nav button{font-size:12.5px;padding:6px 7px;min-height:40px;letter-spacing:0}
+}
+@media (min-width:900px){nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}nav button{padding:8px 6px}}   /* 13 ενότητες: 7 + 6, ίσα κουτιά */
+@media (min-width:900px) and (max-width:1099px){nav button{font-size:12px;letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){.top{transition:none}}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:950;width:max-content;max-width:min(92vw,520px);background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:800;font-size:14px;line-height:1.35;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
 </style>
 
 <header class="top">
   <div class="top-in">
-    <div class="brandrow"><div class="brand">THE PARIAN J<i>O</i>B</div><button type="button" class="who-chip push" id="who-btn" aria-haspopup="dialog"></button><button type="button" class="icobtn" id="find-btn" aria-label="Αναζήτηση">⌕</button><button type="button" class="icobtn" id="dark-btn" aria-label="Σκοτεινό θέμα" aria-pressed="false">◐</button><button type="button" class="icobtn" id="set-btn" aria-label="Ρυθμίσεις">⚙︎</button></div>
+    <div class="brandrow"><div class="brand">THE PARIAN J<i>O</i>B</div><button type="button" class="who-chip push" id="who-btn" aria-haspopup="dialog"></button><button type="button" class="icobtn" id="find-btn" aria-label="Αναζήτηση">⌕</button><button type="button" class="icobtn" id="dark-btn" aria-label="Σκοτεινό θέμα" aria-pressed="false">◐</button></div>
     <nav id="nav" aria-label="Ενότητες"></nav>
   </div>
 </header>
 <main class="wrap">
   <div id="app"></div>
 </main>
-<nav id="tabbar" class="tabbar" aria-label="Ενότητες (κάτω)"></nav>
 <div id="drawer" class="drawer" hidden></div>
 
 <script>
@@ -594,11 +580,11 @@ const DEF = { actor: '', tab: 'home', scene: 1, only: false, known: {}, hint: 'a
   shuffle: false, card: 0, props: {}, propView: 'list', cues: {}, propCat: '', propScene: 0, cueKind: '', cueScene: 0, roleSort: 'order', roleActor: '',
   fastOnly: false, notes: '', plan: '', fs: 16, cast: {}, away: {}, read: {}, ov: {}, fut: [], futOff: {}, log: {}, absTab: 'day', sheetActor: '', c2cScene: 0, subs: false, nDate: '', nScene: 0, nActor: '', nRole: '', nSeen: {}, nNew: false, rot: false, propGroup: 'cat', propOwn: '', propRole: '', trkMode: 'prop', trkProp: '', trkHand: false, trkMine: false,
   dark: false, chSeen: {}, sndMode: 'list', pre: {} };
-// ενότητες: [id, σύμβολο, τίτλος, σελίδες της ενότητας]· στο κινητό οι 4 πρώτες της BAR μένουν κάτω, οι υπόλοιπες στο «Περισσότερα»
-const NAV = [['home', '◉', 'Αρχική'], ['script', '▤', 'Κείμενο', ['script', 'search']], ['practice', '◎', 'Πρόβα', ['practice', 'news']], ['notes', '✎', 'Σημειώσεις', ['notes', 'todo']],
+// ενότητες: [id, σύμβολο, τίτλος, σελίδες της ενότητας]· πάνω, σε σειρές. Στο τέλος πάντα όσα αφορούν εσένα: Τι άλλαξε, Σημειώσεις, Ρυθμίσεις.
+const NAV = [['home', '◉', 'Αρχική'], ['script', '▤', 'Κείμενο', ['script', 'search']], ['practice', '◎', 'Πρόβα'],
   ['plan', '☒', 'Απουσίες', ['plan', 'read']], ['scenes', '▦', 'Σκηνές', ['scenes', 'gags']], ['actors', '☻', 'Διανομή', ['actors', 'crew', 'roles', 'sheet', 'changes', 'costumes', 'stats']],
-  ['props', '◇', 'Αντικείμενα', ['props', 'track', 'preset', 'buy']], ['sets', '▣', 'Σκηνικά', ['sets', 'pieces']], ['cues', '♪', 'Τεχνικά', ['cues', 'c2c']], ['premiere', '★', 'Πρεμιέρα']];
-const BAR = ['home', 'script', 'practice', 'notes'];
+  ['props', '◇', 'Αντικείμενα', ['props', 'track', 'preset', 'buy']], ['sets', '▣', 'Σκηνικά', ['sets', 'pieces']], ['cues', '♪', 'Τεχνικά', ['cues', 'c2c']], ['premiere', '★', 'Πρεμιέρα'],
+  ['news', '✱', 'Τι άλλαξε'], ['notes', '✎', 'Σημειώσεις', ['notes', 'todo']], ['settings', '⚙︎', 'Ρυθμίσεις']];
 const groupOf = t => NAV.find(g => g[0] === t || (g[3] || []).includes(t)), lastIn = {};
 const subBar = () => { const g = groupOf(S.tab); if (!g || !g[3]) return ''; lastIn[g[0]] = S.tab;
   const b = (k, t, on) => `<button data-sub="${k}"${on ? ' aria-current="page"' : ''}>${t}</button>`;
@@ -740,49 +726,55 @@ const app = document.getElementById('app');
 const shown = new Set();
 let deck = [];
 
-// ── πλαίσιο: ενότητες (πάνω στον υπολογιστή, κάτω στο κινητό), ο ηθοποιός της συσκευής (κουμπί πάνω δεξιά), «Περισσότερα»
+// ── πλαίσιο: οι ενότητες πάνω, σε σειρές (κρύβονται όταν κατεβαίνεις, ξαναβγαίνουν όταν ανεβαίνεις)· ο ηθοποιός της συσκευής πάνω δεξιά
 const tabT = id => (TABS.find(t => t[0] === id) || [])[2] || id;
 function frame() {
   const root = document.documentElement; root.classList.toggle('dark', !!S.dark);
   const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = S.dark ? '#000000' : '#ffffff';
-  document.getElementById('set-btn').setAttribute('aria-current', S.tab === 'settings' ? 'page' : 'false');
   document.getElementById('find-btn').setAttribute('aria-current', S.tab === 'search' ? 'page' : 'false');
   document.getElementById('dark-btn').setAttribute('aria-pressed', String(!!S.dark));
-  // σήματα: νέες σημειώσεις (Σημειώσεις) και νέες αλλαγές (Πρόβα) για τον ηθοποιό της συσκευής
-  const nb = { notes: [newFor(S.actor), 'νέα σημείωση', 'νέες σημειώσεις'], practice: [newsN(S.actor), 'νέα αλλαγή', 'νέες αλλαγές'] };
+  // σήματα: νέες αλλαγές (Τι άλλαξε) και νέες σημειώσεις (Σημειώσεις) για τον ηθοποιό της συσκευής
+  const nb = { news: [newsN(S.actor), 'νέα αλλαγή', 'νέες αλλαγές'], notes: [newFor(S.actor), 'νέα σημείωση', 'νέες σημειώσεις'] };
   const badge = id => { const x = nb[id]; return x && x[0] ? `<span class="nav-new" title="${x[0]} ${x[0] === 1 ? x[1] : x[2]} για ${esc(S.actor)}">${x[0]}</span>` : ''; };
-  const cur = groupOf(S.tab), inBar = !!cur && BAR.includes(cur[0]);
-  document.getElementById('nav').innerHTML = NAV.map(([id, g, t]) =>
-    `<button data-tab="${id}"${cur && cur[0] === id ? ' aria-current="page"' : ''}><u aria-hidden="true">${g}</u>${t}${badge(id)}</button>`).join('');
-  document.getElementById('tabbar').innerHTML = BAR.map(id => { const [, g, t] = NAV.find(x => x[0] === id);
-    return `<button data-tab="${id}"${inBar && cur[0] === id ? ' aria-current="page"' : ''}><u aria-hidden="true">${g}</u><span>${t}</span>${badge(id)}</button>`; }).join('') +
-    `<button id="more-btn" aria-haspopup="dialog"${inBar ? '' : ' aria-current="page"'}><u aria-hidden="true">☰</u><span>Περισσότερα</span></button>`;
+  const cur = groupOf(S.tab);
+  document.getElementById('nav').innerHTML = NAV.map(([id, , t]) =>
+    `<button data-tab="${id}"${cur && cur[0] === id ? ' aria-current="page"' : ''}>${t}${badge(id)}</button>`).join('');
   const a = actorBy[S.actor], wb = document.getElementById('who-btn');
   wb.innerHTML = `<span class="sw" style="background:${a ? a.light : 'var(--paper)'}" aria-hidden="true"></span><span class="nm">${a ? esc(a.name) : 'Όλο το έργο'}</span><span class="car" aria-hidden="true">▾</span>`;
   wb.setAttribute('aria-label', 'Ηθοποιός: ' + (a ? a.name : 'κανένας, όλο το έργο'));
 }
-// ── αναδυόμενα: «Περισσότερα» (όλες οι ενότητες) και ηθοποιός. Κλείνουν με ✕, Esc, το «πίσω» του κινητού ή πάτημα έξω.
-let DRAWER = null, DR_THEN = null;   // { kind, from, pushed } · DR_THEN: ό,τι γίνεται αφού κλείσει (μετάβαση σε σελίδα)
-const darkT = () => S.dark ? '○ Φωτεινό θέμα' : '◐ Σκοτεινό θέμα';
-const moreHTML = () => `<div class="more-g">${NAV.map(([id, g, t, sub]) => `<div class="more-c"><button class="more-h" data-to="${id}"${groupOf(S.tab) && groupOf(S.tab)[0] === id ? ' aria-current="page"' : ''}><u aria-hidden="true">${g}</u>${esc(t)}</button>${sub && sub.length > 1 ? `<div class="more-s">${sub.slice(1).map(x =>
-    `<button data-to="${x}"${S.tab === x ? ' aria-current="page"' : ''}>${esc(tabT(x))}</button>`).join('')}</div>` : ''}</div>`).join('')}</div>
-  <div class="row" style="margin-top:14px"><button class="btn" data-dark>${darkT()}</button><button class="btn" data-to="settings">⚙︎ Ρυθμίσεις</button></div>`;
+// ── η κεφαλίδα κρύβεται όταν κατεβαίνεις και ξαναβγαίνει μόλις ανέβεις λίγο ή φτάσεις στην αρχή
+const TOPBAR = document.querySelector('header.top');
+let topY = 0;
+addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY), d = y - topY, end = y + innerHeight >= document.documentElement.scrollHeight - 4;
+  if (y <= TOPBAR.offsetHeight) TOPBAR.classList.remove('hid');
+  else if (d > 10) TOPBAR.classList.add('hid');
+  else if (d < -10 && !end) TOPBAR.classList.remove('hid');   // όχι στο «αναπήδημα» στο τέλος της σελίδας
+  else return;
+  topY = y;
+}, { passive: true });
+// άλμα με κώδικα σε ένα σημείο (π.χ. επόμενη σκηνή): το σημείο έρχεται στην κορυφή και η κεφαλίδα κρύβεται
+function jumpTo(el) {
+  if (!el) return; scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - 10));
+  if (scrollY > TOPBAR.offsetHeight) { TOPBAR.classList.add('hid'); topY = scrollY; }
+}
+// ── αναδυόμενο: ποιος ηθοποιός είναι σε αυτή τη συσκευή. Κλείνει με ✕, Esc, το «πίσω» του κινητού ή πάτημα έξω.
+let DRAWER = null, DR_THEN = null;   // { kind, from, pushed } · DR_THEN: ό,τι γίνεται αφού κλείσει
 const whoHTML = () => `<div class="who-grid">${[{ name: '', light: 'var(--paper)', roles: [] }, ...D.actors].map(a =>
   `<button class="cast-card" style="--pc:${a.light}" data-pick="${esc(a.name)}" aria-pressed="${S.actor === a.name}"><b>${a.name ? esc(a.name) : 'Κανένας'}</b><small>${a.name ? esc(a.roles.join(' · ')) : 'Όλο το έργο'}</small></button>`).join('')}</div>`;
 function openDrawer(kind, from) {
   const box = document.getElementById('drawer');
   if (DRAWER) closeDrawer(true);
   DRAWER = { kind, from, pushed: false };
-  box.innerHTML = `<div class="dr-in" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div class="dr-top"><b id="dr-t">${kind === 'who' ? 'Ηθοποιός σε αυτή τη συσκευή' : 'Όλες οι ενότητες'}</b>
-    <button class="icobtn" id="dr-x" aria-label="Κλείσιμο">✕</button></div><div class="dr-body">${kind === 'who' ? whoHTML() : moreHTML()}</div></div>`;
+  box.innerHTML = `<div class="dr-in" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div class="dr-top"><b id="dr-t">Ηθοποιός σε αυτή τη συσκευή</b>
+    <button class="icobtn" id="dr-x" aria-label="Κλείσιμο">✕</button></div><div class="dr-body">${whoHTML()}</div></div>`;
   box.hidden = false; document.documentElement.classList.add('drawer-open');
   try { history.pushState({ drawer: 1 }, ''); DRAWER.pushed = true; } catch (e) {}
   box.querySelector('#dr-x').onclick = () => closeDrawer();
   box.onclick = e => { if (e.target === box) closeDrawer(); };
   box.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { S.actor = b.dataset.pick; S.card = 0; shown.clear(); save(); closeDrawer(); render(); });
-  box.querySelectorAll('[data-to]').forEach(b => b.onclick = () => closeDrawer(true, () => go(b.dataset.to)));
-  box.querySelectorAll('[data-dark]').forEach(b => b.onclick = () => { S.dark = !S.dark; save(); frame(); b.textContent = darkT(); });
-  (box.querySelector('[aria-pressed="true"],[aria-current="page"]') || box.querySelector('#dr-x')).focus();
+  (box.querySelector('[aria-pressed="true"]') || box.querySelector('#dr-x')).focus();
 }
 // then: μετά το κλείσιμο (όταν γυρίσει το ιστορικό, ώστε η αλλαγή σελίδας να μη χαθεί από το «πίσω»)
 function closeDrawer(quiet, then) {
@@ -820,8 +812,7 @@ function render() {
   bindCommon();
 }
 function bindCommon() {
-  document.querySelectorAll('#nav [data-tab], #tabbar [data-tab]').forEach(b => b.onclick = () => go(groupOf(S.tab) === groupOf(b.dataset.tab) ? b.dataset.tab : lastIn[b.dataset.tab] || b.dataset.tab));
-  document.getElementById('more-btn').onclick = e => openDrawer('more', e.currentTarget);
+  document.querySelectorAll('#nav [data-tab]').forEach(b => b.onclick = () => go(groupOf(S.tab) === groupOf(b.dataset.tab) ? b.dataset.tab : lastIn[b.dataset.tab] || b.dataset.tab));
   app.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { const [t, k] = b.dataset.sub.split(':'); if (k) S.absTab = k; go(t); });
   app.querySelectorAll('[data-who]').forEach(b => b.onclick = e => openDrawer('who', e.currentTarget));
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, b.dataset.scene, b.dataset.n));
@@ -863,8 +854,7 @@ VIEWS.home = () => {
   const newsCard = nn ? `<div class="card new-card"><div class="tiny">Τι άλλαξε για σένα</div><div class="number">${nn}</div>
       <div class="small">στο κείμενο, στη διανομή, στα αντικείμενα</div><div class="row" style="margin-top:10px"><button class="btn blue" data-go="news">Δες τι άλλαξε</button></div></div>` : '';
   return head('Η πρόβα ξεκινά.') + `<p class="sub">${esc(D.meta.genre)} · ${esc(D.meta.company)}</p>` +
-    (a ? todayCard(a) : '') +
-    `<div class="grid">${newCard}${newsCard}${mineCard}
+    `<div class="grid">
       ${a ? '' : `<div class="card orange">${homeAway()}<div class="row"><button class="btn" data-go="plan">Απουσίες</button><button class="btn" data-go="read">Ανάγνωση</button></div></div>`}
       <div class="card"><div class="tiny">Πρεμιέρα</div><div class="number">${Math.max(0, Math.round((dOf(D.premiere.first) - dOf(today())) / 864e5))}</div><div class="small">μέρες · ${noteDate(D.premiere.first).replace(/\/\d{4}$/, '')} – ${dOf(D.premiere.shows[D.premiere.shows.length - 1]).getDate()}/3</div><div class="row" style="margin-top:10px"><button class="btn" data-go="premiere">Πρεμιέρα</button></div></div>
       <div class="card blue"><div class="tiny">Σκηνές</div><div class="number">${D.scenes.length}</div><div class="small">~${Math.round(D.meta.pages)} σελίδες Final Draft</div></div>
@@ -875,7 +865,9 @@ VIEWS.home = () => {
       const me = S.actor && cast.includes(S.actor);
       return `<div class="item"${me ? ' style="border-left:8px solid ' + actorBy[S.actor].color + '"' : ''}><div class="item-body"><strong>Σκηνή ${s.seq} · ${esc(s.heading)}</strong>
         <div class="meta"><span>~${String(s.pages).replace('.', ',')} σελ.</span>${cast.map(pill).join('')}</div></div>
-        <button class="go" data-go="script" data-scene="${s.seq}">Κείμενο</button></div>`; }).join('')}</div></div>`;
+        <button class="go" data-go="script" data-scene="${s.seq}">Κείμενο</button></div>`; }).join('')}</div></div>` +
+    // στο τέλος πάντα όσα αφορούν εσένα: νέες σημειώσεις, τι άλλαξε, οι ατάκες σου, η επόμενη πρόβα
+    (a ? `<div class="section" style="margin-top:26px"><h2>Για σένα · ${esc(a.name)}</h2><div class="grid">${newCard}${newsCard}${mineCard}</div>${todayCard(a)}</div>` : '');
 };
 
 // «Για την πρόβα»: για τον ηθοποιό της συσκευής, τι χρειάζεται στην επόμενη (ή τη σημερινή) πρόβα
@@ -918,7 +910,7 @@ BIND.script = () => {
   document.getElementById('prev').onclick = () => { if (sceneBy[S.scene - 1]) { S.scene--; save(); render(); } };
   document.getElementById('next').onclick = () => { if (sceneBy[S.scene + 1]) { S.scene++; save(); render(); } };
   document.getElementById('only').onchange = e => { S.only = e.target.checked; save(); draw(); };
-  const jump = d => { if (sceneBy[S.scene + d]) { S.scene += d; save(); render(); document.getElementById('sheet').scrollIntoView({ block: 'start' }); scrollBy(0, -150); } };
+  const jump = d => { if (sceneBy[S.scene + d]) { S.scene += d; save(); render(); jumpTo(document.getElementById('sheet')); } };
   { const st = document.getElementById('subs-t'); if (st) st.onchange = e => { S.subs = e.target.checked; save(); render(); }; }
   document.getElementById('prev2').onclick = () => jump(-1); document.getElementById('next2').onclick = () => jump(1);
   document.getElementById('top2').onclick = () => scrollTo(0, 0);
@@ -1313,7 +1305,7 @@ BIND.read = () => {
   on('rd-auto', () => { autoRead(); save(); render(); });
   on('rd-clear', () => { S.read = {}; save(); render(); });
   on('rd-copy', () => copyText(readText(readMap()), 'rd-box', 'rd-msg'));
-  const sc = n => { S.scene = n; save(); render(); document.getElementById('rd-scene').scrollIntoView({ block: 'start' }); scrollBy(0, -150); };
+  const sc = n => { S.scene = n; save(); render(); jumpTo(document.getElementById('rd-scene')); };
   document.getElementById('rd-scene').onchange = e => sc(+e.target.value);
   on('rd-prev', () => { if (sceneBy[S.scene - 1]) sc(S.scene - 1); });
   on('rd-next', () => { if (sceneBy[S.scene + 1]) sc(S.scene + 1); });
@@ -1699,10 +1691,10 @@ function notesView() {
   const P = S.nActor && S.nActor !== '*' ? S.nActor : S.nActor ? '' : S.actor, fresh = newFor(P), wait = scWaiting().length;   // το σήμα: για όποιον διαλέχτηκε, αλλιώς για τον ηθοποιό της συσκευής
   return `<div class="nq" role="group" aria-label="Ποιες σημειώσεις να φανούν">${NQ.map(([k, t]) => { const v = nqVal(k), bd = k === 'who' && fresh ? `<span class="nq-badge">${fresh} ${fresh === 1 ? 'νέα' : 'νέες'}${S.nActor ? '' : ' για ' + esc(P)}</span>` : '';
       return `<button class="nq-b nq-${k}${v ? ' set' : ''}" data-nq="${k}" aria-expanded="${NOPEN === k}"${NOPEN === k ? ' aria-controls="nq-pick"' : ''}>${bd}<b>${t}</b>${v ? `<small>${esc(v)}</small>` : ''}</button>`; }).join('')}</div>
-    ${wait ? `<div class="row rn-wait"><span class="pill rn-sc wait">✎ ${wait} ${wait === 1 ? 'αλλαγή περιμένει' : 'αλλαγές περιμένουν'} να μπουν στο κείμενο</span><button class="go" data-go="todo">Δες τες</button></div>` : ''}
     ${open ? `<div class="panel nq-pick" id="nq-pick"><label class="tiny" for="nq-sel">${open[2]}</label><select class="field" id="nq-sel">${nqOpts(open[0])}</select></div>` : ''}
     ${on ? `<div class="row nq-st"><span class="small" aria-live="polite">${n} ${n === 1 ? 'σημείωση' : 'σημειώσεις'}</span>${S.nActor && S.nActor !== '*' ? `<label class="chk"><input type="checkbox" id="n-new"${S.nNew ? ' checked' : ''}> Μόνο τα νέα (${newFor(S.nActor)})</label>${newFor(S.nActor) ? '<button class="btn" id="n-seen">✓ Τα διάβασα</button>' : ''}` : ''}<button class="btn push" id="n-clear">Από την αρχή</button></div>${notesList()}`
-      : ``}`;
+      : ``}
+    ${wait ? `<div class="row rn-wait"><span class="pill rn-sc wait">✎ ${wait} ${wait === 1 ? 'αλλαγή περιμένει' : 'αλλαγές περιμένουν'} να μπουν στο κείμενο</span><button class="go" data-go="todo">Δες τες</button></div>` : ''}`;
 }
 function bindNotes() {
   app.querySelectorAll('[data-nq]').forEach(b => b.onclick = () => {
@@ -1733,7 +1725,14 @@ const b64e = s => { let t = ''; new TextEncoder().encode(s).forEach(x => { t += 
 const gh = (path, opt = {}) => fetch(TK_API + path, { ...opt, cache: 'no-store',
   headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + tkToken(), ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
 const tkWith = base => { const m = { ...base }; Object.entries(TK.pend).forEach(([k, v]) => { if (v) m[k] = 1; else delete m[k]; }); return m; };
-function tkShow(t) { TK.st = t; document.querySelectorAll('.tk-st').forEach(e => { e.textContent = t; }); }
+// η γραμμή των τσεκ είναι στο τέλος της σελίδας, γι' αυτό το μήνυμα φαίνεται και για λίγο κάτω στην οθόνη
+let TOAST_T = 0;
+function tkShow(t) {
+  TK.st = t; document.querySelectorAll('.tk-st').forEach(e => { e.textContent = t; });
+  let b = document.getElementById('toast');
+  if (!b) { b = document.createElement('div'); b.id = 'toast'; b.className = 'toast noprint'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+  b.textContent = t; b.hidden = false; clearTimeout(TOAST_T); TOAST_T = setTimeout(() => { b.hidden = true; }, t.startsWith('✓') ? 2500 : 6000);
+}
 function tkSet(map, at) { const ch = JSON.stringify(map) !== JSON.stringify(TK.map); TK.map = map; if (at) TK.at = at; tkKeep(); return ch; }
 async function tkRemote() {
   const r = await gh('/contents/ticks.json?ref=main');
@@ -1789,7 +1788,7 @@ function bindTicks(redraw) {
     const k = c.dataset.tick; if (!tkToggle(k, c.checked)) { c.checked = !c.checked; return; }
     redraw(); const z = app.querySelector(`[data-tick="${CSS.escape(k)}"]`); if (z) z.focus(); });
 }
-const tkBar = () => `<div class="tk-bar noprint"><span class="pill${TK.owner ? ' own' : ''}">${TK.owner ? '✎ Σκηνοθέτης: τα τσεκ σου τα βλέπουν όλοι' : 'Τα τσεκ τα βάζει ο σκηνοθέτης'}</span><span class="small tk-st" aria-live="polite">${esc(TK.st)}</span></div>`;
+const tkBar = () => `<div class="tk-bar noprint"><span class="pill${TK.owner ? ' own' : ''}">${TK.owner ? '✎ Σκηνοθέτης: τα τσεκ σου τα βλέπουν όλοι' : 'Τα τσεκ τα βάζει ο σκηνοθέτης'}</span><span class="small tk-st">${esc(TK.st)}</span></div>`;
 tkCheck().then(() => { tkLoad(); if (Object.keys(TK.pend).length) tkQueue(500); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tkLoad(); });
 setInterval(() => { if (!document.hidden) tkLoad(); }, 120000);
@@ -1842,12 +1841,12 @@ function buyRows() {
 }
 VIEWS.buy = () => { const gs = buyRows(), all = gs.flatMap(x => x.rows), done = all.filter(r => ticked(r.k)).length;
   const own = propOwners();
-  return head('Για αγορά') + tkBar() +
+  return head('Για αγορά') +
     `<div class="row"><span class="pill big">${done} / ${all.length} έτοιμα</span>${openBox('buy-open')}</div>
     <p class="small" style="margin:10px 0 0">Τα υπόλοιπα τα έχουν ήδη: ${own.map(([k, n]) => `<b>${esc(k)}</b> ${n}`).join(' · ')}. <button class="go" data-go="props">Όλα τα αντικείμενα</button></p>` +
     gs.map(({ t, rows }) => { const l = LIST_OPEN ? rows.filter(r => !ticked(r.k)) : rows; if (!l.length) return '';
       return `<h2 style="margin-top:22px">${t} · ${rows.filter(r => ticked(r.k)).length}/${rows.length}</h2><div class="list">${l.map(r =>
-        listRow(r.k, r.name, `${r.own ? `<span class="pill" style="--pc:${lightP(r.own)}"><small>το έχει</small> ${esc(r.own)}</span>` : ''}<span>${esc(r.who)}</span>${r.sc.length ? `<span>Σκ. ${sceneList(r.sc)}</span>` : ''}`, r.note, r.img, picStrip(r.k, r.x, 'sm'))).join('')}</div>`; }).join('');
+        listRow(r.k, r.name, `${r.own ? `<span class="pill" style="--pc:${lightP(r.own)}"><small>το έχει</small> ${esc(r.own)}</span>` : ''}<span>${esc(r.who)}</span>${r.sc.length ? `<span>Σκ. ${sceneList(r.sc)}</span>` : ''}`, r.note, r.img, picStrip(r.k, r.x, 'sm'))).join('')}</div>`; }).join('') + tkBar();
 };
 BIND.buy = () => { bindOpen('buy-open'); bindTicks(render); bindPics(); };
 
@@ -1875,7 +1874,7 @@ VIEWS.pieces = () => {
         return `<li class="${ticked('k:' + p.id) ? 'done' : ''}">${ticked('k:' + p.id) ? '✓ ' : ''}${esc(x.name)}${out ? ' <span class="pill">όχι του Στέλιου</span>' : ''}${picsOf(x).length ? ' ' + picChip('k:' + p.id, x) : ''}</li>`; }).join('')}</ul>` : '<p class="small" style="margin:0">Κανένα κομμάτι: άδεια σκηνή.</p>'}
         <div class="row" style="margin-top:8px"><button class="go" data-go="sets">Εικόνα σκηνικού</button><button class="go" data-go="script" data-scene="${s.seq}">Κείμενο</button></div></div>`; }).join('')}</div>`;
   }
-  return head('Σκηνικά κομμάτια') + tkBar() + sw + viewSeg() + body;
+  return head('Σκηνικά κομμάτια') + sw + viewSeg() + body + tkBar();
 };
 BIND.pieces = () => { bindView(); app.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { PC_MODE = b.dataset.pc; render(); }); bindOpen('pc-open'); bindTicks(render); };
 
@@ -1897,13 +1896,13 @@ VIEWS.todo = () => {
   const left = l.filter(x => !ticked(noteKey(x))).length;
   const scAll = RNOTES.filter(x => x.script === 'todo'), scV = LIST_OPEN ? scAll.filter(x => !ticked(scKey(x))) : scAll, scLeft = scWaiting().length;
   const scene = x => [...new Set([x.seq, ...noteAbout(x)].filter(Boolean))].sort((a, b) => a - b);
-  return head('Υπενθυμίσεις') + tkBar() +
+  return head('Υπενθυμίσεις') +
     `<div class="row"><span class="pill big">${left ? `${left} ${left === 1 ? 'εκκρεμεί' : 'εκκρεμούν'}` : 'Όλα έγιναν'} · ${l.length} συνολικά</span>${openBox('todo-open')}</div>` +
     (scV.length ? `<h2 style="margin-top:22px">✎ Αλλαγές στο κείμενο <small class="small">${scLeft ? `${scLeft} περιμένουν` : 'όλες έγιναν'}</small></h2><div class="list">${scV.map(x => listRow(scKey(x), esc(x.h ? x.h + ': ' + x.t : x.t),
       `<span>${noteDate(x.date)}</span>${scene(x).length ? `<span>Σκ. ${sceneList(scene(x))}</span>` : ''}`, '', '', atBtn(x, 'Στο κείμενο'))).join('')}</div>` : '') +
     people.map(n => { const mine = l.filter(x => x.who.includes(n)), v = LIST_OPEN ? mine.filter(x => !ticked(noteKey(x))) : mine; if (!v.length) return '';
       return `<h2 style="margin-top:22px">${pillP(n)}</h2><div class="list">${v.map(x => listRow(noteKey(x), esc(x.h ? x.h + ': ' + x.t : x.t),
-        `<span>${noteDate(x.date)}</span>${scene(x).length ? `<span>Σκ. ${sceneList(scene(x))}</span>` : ''}`, '', '', atBtn(x, 'Στο κείμενο'))).join('')}</div>`; }).join('');
+        `<span>${noteDate(x.date)}</span>${scene(x).length ? `<span>Σκ. ${sceneList(scene(x))}</span>` : ''}`, '', '', atBtn(x, 'Στο κείμενο'))).join('')}</div>`; }).join('') + tkBar();
 };
 BIND.todo = () => { bindOpen('todo-open'); bindTicks(render); };
 
@@ -1928,7 +1927,7 @@ BIND.scenes = () => {
         <div class="panel"><h2>Σκηνικό</h2>${pieces.length ? `<ul class="clean">${pieces.map(p => `<li>${esc(p.name)}</li>`).join('')}</ul>` : '<div class="small">Άδεια σκηνή, μόνο φως.</div>'}
           ${st.minions.length || st.silent.length ? `<h3 style="margin-top:12px">ΜΙΝΙΟΝ και βουβοί ρόλοι</h3><ul class="clean">${st.minions.concat(st.silent.map(x => ({ ...x, t: 'Βουβός ρόλος: ' + x.t }))).map(x => `<li>${(x.roles || []).length ? `<b>${esc(x.roles.map(withActor).join(', '))}</b> · ` : ''}${esc(x.t)} <button class="go" data-go="script" data-scene="${S.scene}" data-n="${x.n}">¶${x.n}</button></li>`).join('')}</ul>` : ''}</div>
         <div class="panel"><h2>Αντικείμενα · ${props.length}</h2>${props.length ? `<ul class="clean">${props.map(p => `<li>${esc(p.name)}${safeTag(p)} <span class="small">· ${esc(p.who)} · ${p.own ? 'το έχει ' + esc(p.own) : 'για αγορά'}</span></li>`).join('')}</ul>` : '<div class="small">Κανένα.</div>'}</div>
-        <div class="panel"><h2>Ηχητικά · ${cues.length}</h2>${cues.length ? `<ul class="clean">${cues.map(c => `<li>${c.em} <b>Η${c.no}</b> ${esc(c.t)} ${c.by.length ? c.by.map(pill).join(' ') : `<span class="small">· ${c.open ? 'χωρίς ηθοποιό ακόμα' : 'ηχογραφημένο'}</span>`}</li>`).join('')}</ul>` : '<div class="small">Κανένα.</div>'}</div>
+        <div class="panel"><h2>Ηχητικά · ${cues.length}</h2>${cues.length ? `<ul class="clean">${cues.map(c => `<li><b>Η${c.no}</b> ${esc(c.t)} ${c.by.length ? c.by.map(pill).join(' ') : `<span class="small">· ${c.open ? 'χωρίς ηθοποιό ακόμα' : 'ηχογραφημένο'}</span>`}</li>`).join('')}</ul>` : '<div class="small">Κανένα.</div>'}</div>
         ${moves.length ? `<div class="panel"><h2>Αλλαγές ρόλων</h2><div class="moves">${moves.map(({ a, m }) => moveHTML(a, m)).join('')}</div></div>` : ''}
       </div>`;
     document.getElementById('sc-body').querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, b.dataset.scene, b.dataset.n));
@@ -2113,7 +2112,7 @@ VIEWS.props = () => {
   if (S.propOwn && S.propOwn !== '-' && !own.some(([k]) => k === S.propOwn)) S.propOwn = '';
   const nf = [S.propOwn, S.propScene, S.propCat, S.propRole].filter(Boolean).length + (S.propGroup !== 'cat' ? 1 : 0);
   const opt = (v, t, cur) => `<option value="${esc(v)}"${cur === v ? ' selected' : ''}>${t}</option>`;
-  return head('Αντικείμενα') + tkBar() +
+  return head('Αντικείμενα') +
   `<div class="stack" style="gap:10px">
   <div class="row"><input class="field" id="pr-q" type="search" value="${esc(PR_Q)}" placeholder="Αναζήτηση αντικειμένου" aria-label="Αναζήτηση αντικειμένου" style="flex:1 1 200px">${viewSeg()}</div>
   <details class="filters" id="pr-f"${PR_FOPEN || nf ? ' open' : ''}><summary>Φίλτρα και ομάδες${nf ? ` <span class="pill">${nf}</span>` : ''}</summary><div class="filters-in">
@@ -2126,7 +2125,7 @@ VIEWS.props = () => {
   <div class="row">${openBox('pr-open')}<button class="btn" id="pr-copy">Αντιγραφή λίστας</button><span class="small" id="pr-msg" aria-live="polite"></span><span class="small push" id="pr-count"></span></div>
   <p class="small" style="margin:0">Αριστερά σε κάθε αντικείμενο: ποιος το έχει. <span class="otag buy sm">!</span> = δεν το έχουμε ακόμα (για αγορά).</p>
   <textarea class="field" id="pr-box" rows="8" hidden aria-label="Η λίστα ως κείμενο"></textarea></div>
-  <div id="pr-list" style="margin-top:12px"></div>`;
+  <div id="pr-list" style="margin-top:12px"></div>` + tkBar();
 };
 BIND.props = () => {
   const pics = S.propView === 'pics';
@@ -2501,7 +2500,6 @@ BIND.settings = () => {
   document.getElementById('set-rot').onchange = e => { S.rot = e.target.checked; save(); applyRot(true).then(msg); };
   msg();
 };
-document.getElementById('set-btn').onclick = () => go(S.tab === 'settings' ? 'home' : 'settings');
 addEventListener('pageshow', () => applyRot());
 document.addEventListener('visibilitychange', () => { if (!document.hidden) applyRot(); });
 addEventListener('pointerup', () => { if (S.rot && rotState === 'fail') applyRot(true); });
@@ -2618,8 +2616,8 @@ VIEWS.premiere = () => {
     ${stat('Ηχητικά: απόφαση', PRM_AUTO.sounddec(), 'cues', (v => `${v[0]} / ${v[1]} αρχεία ήχου έτοιμα`)(PRM_AUTO.soundfiles()))}
     <div class="card prm-s"><div class="tiny">Εκκρεμότητες</div><div class="prm-n">${open}</div><div class="small">υπενθυμίσεις ανοιχτές${wait ? ` · ${wait} ${wait === 1 ? 'αλλαγή περιμένει' : 'αλλαγές περιμένουν'} στο κείμενο` : ''}</div><button class="go prm-go" data-go="todo">Υπενθυμίσεις →</button></div>
     ${S.actor ? stat('Οι ατάκες μου', [kn, ls.length], 'practice') : ''}</div>
-  <h2 style="margin-top:24px">Λίστα παραγωγής</h2>${tkBar()}` +
-    PRM.list.map(g => `<h3 class="prm-h">${esc(g.h)} · ${g.l.filter(it => it.auto ? (v => v[1] > 0 && v[0] === v[1])(PRM_AUTO[it.auto]()) : ticked('pr:' + it.id)).length}/${g.l.length}</h3><div class="list">${g.l.map(row).join('')}</div>`).join('');
+  <h2 style="margin-top:24px">Λίστα παραγωγής</h2>` +
+    PRM.list.map(g => `<h3 class="prm-h">${esc(g.h)} · ${g.l.filter(it => it.auto ? (v => v[1] > 0 && v[0] === v[1])(PRM_AUTO[it.auto]()) : ticked('pr:' + it.id)).length}/${g.l.length}</h3><div class="list">${g.l.map(row).join('')}</div>`).join('') + tkBar();
 };
 BIND.premiere = () => { bindTicks(render); };
 // ── Στήσιμο & αλλαγές (9/12/2026): λίστες για τα παρασκήνια, από την «Πορεία» (trackOf) και τα σκηνικά κομμάτια ανά σκηνή (D.stage)
@@ -2715,8 +2713,8 @@ function csHTML(a) {
 }
 VIEWS.costumes = () => {
   const me = actorBy[S.actor], list = me && !CS_ALL ? [me] : D.actors;
-  return head('Κοστούμια') + tkBar() + `<div class="row">${me ? `<label class="chk"><input type="checkbox" id="cs-all"${CS_ALL ? ' checked' : ''}> Όλοι οι ηθοποιοί</label>` : ''}<button class="btn" data-go="changes">⇄ Αλλαγές ρόλων</button></div>
-    <div class="stack" style="margin-top:12px">${list.map(csHTML).join('')}</div>`;
+  return head('Κοστούμια') + `<div class="row">${me ? `<label class="chk"><input type="checkbox" id="cs-all"${CS_ALL ? ' checked' : ''}> Όλοι οι ηθοποιοί</label>` : ''}<button class="btn" data-go="changes">⇄ Αλλαγές ρόλων</button></div>
+    <div class="stack" style="margin-top:12px">${list.map(csHTML).join('')}</div>` + tkBar();
 };
 BIND.costumes = () => { const c = document.getElementById('cs-all'); if (c) c.onchange = () => { CS_ALL = c.checked; render(); }; bindPics(); bindTicks(render); };
 // ── Ηχητικά (9/12/2026): ποια κάνουν οι ηθοποιοί και ποια θέλουν αρχείο ήχου, και κονσόλα που παίζει τα αρχεία
@@ -2769,11 +2767,11 @@ VIEWS.cues = () => {
     return head('Ηχητικά') + top + `<div class="row"><button class="btn" id="snd-stop" disabled>■ Σταμάτημα</button></div><ol class="snd-show">${fl.map(c =>
       `<li class="${c.file ? '' : 'nofile'}"><span class="snd-no">Η${c.no}</span><div class="snd-b"><div class="small">Σκ. ${c.seq} · μετά από ${sndCue(c)}</div><b>${esc(c.t)}</b>${c.file ? '' : '<div class="small"><i>χωρίς αρχείο ακόμα</i></div>'}</div>${sndPlayBtn(c)}</li>`).join('')}</ol>`;
   }
-  return head('Ηχητικά') + tkBar() + top +
+  return head('Ηχητικά') + top +
     `<div class="row"><select class="field" id="cu-scene" aria-label="Σκηνή">${sceneOpts(S.cueScene, true)}</select>
      <select class="field" id="cu-kind" aria-label="Ποια"><option value="">Όλα</option><option value="open"${S.cueKind === 'open' ? ' selected' : ''}>Χωρίς απόφαση ακόμα</option>${S.actor ? `<option value="me"${S.cueKind === 'me' ? ' selected' : ''}>Μόνο όσα κάνω εγώ</option>` : ''}</select></div>
     <h2 style="margin-top:20px">Θέλουν αρχείο ήχου · ${files.length}</h2>${files.length ? `<ol class="snd-list">${files.map(sndRow).join('')}</ol>` : '<div class="empty">Κανένα.</div>'}
-    <h2 style="margin-top:20px">Τα κάνουν οι ηθοποιοί · ${acts.length}</h2>${acts.length ? `<ol class="snd-list">${acts.map(sndRow).join('')}</ol>` : '<div class="empty">Κανένα.</div>'}`;
+    <h2 style="margin-top:20px">Τα κάνουν οι ηθοποιοί · ${acts.length}</h2>${acts.length ? `<ol class="snd-list">${acts.map(sndRow).join('')}</ol>` : '<div class="empty">Κανένα.</div>'}` + tkBar();
 };
 BIND.cues = () => {
   app.querySelectorAll('[data-sm]').forEach(b => b.onclick = () => { S.sndMode = b.dataset.sm; save(); render(); });
@@ -2808,9 +2806,10 @@ function searchRes(raw) {
   add('Κείμενο', lines);
   add('Αντικείμενα', D.props.filter(p => has(p.name, p.who, p.note, (p.roles || []).join(' '), p.own || '')).map(p => ({ prop: p.name, h: `${otag(p)} <b>${sqSnip(p.name, v)}</b> <span class="small">${has(p.name) ? esc(p.who) : sqSnip([p.who, p.note, (p.roles || []).join(', ')].filter(Boolean).join(' · '), v, 40)}</span>` })));
   add('Σκηνικά κομμάτια', D.pieces.filter(p => has(p.name)).map(p => ({ go: 'pieces', h: `<b>${sqSnip(p.name, v)}</b> <span class="small">Σκ. ${sceneList(pieceScenes(p.id))}</span>` })));
-  add('Ηχητικά', D.sounds.filter(c => has('Η' + c.no, c.t, (c.byR || []).join(' '))).map(c => ({ go: 'cues', h: `<b>Η${c.no}</b> ${c.em} ${sqSnip(c.t, v)} <span class="small">Σκ. ${c.seq}</span>` })));
-  add('Σημειώσεις πρόβας', RNOTES.filter(x => has(x.h || '', x.t || '', (x.steps || []).join(' '), (x.who || []).join(' '))).map(x => ({ note: x, h: `<b>${noteDate(x.date).replace(/\/\d{4}$/, '')}</b> ${x.h ? `<b>${esc(x.h)}:</b> ` : ''}${sqSnip([x.t, ...(x.steps || [])].join(' '), v)}` })));
+  add('Ηχητικά', D.sounds.filter(c => has('Η' + c.no, c.t, (c.byR || []).join(' '))).map(c => ({ go: 'cues', h: `<b>Η${c.no}</b> ${sqSnip(c.t, v)} <span class="small">Σκ. ${c.seq}</span>` })));
   add('Running gags', GAGS.filter(g => has(g.t)).map(g => ({ go: 'gags', h: `↻ ${sqSnip(g.t, v)}` })));
+  // στο τέλος όσα αφορούν εσένα
+  add('Σημειώσεις πρόβας', RNOTES.filter(x => has(x.h || '', x.t || '', (x.steps || []).join(' '), (x.who || []).join(' '))).map(x => ({ note: x, h: `<b>${noteDate(x.date).replace(/\/\d{4}$/, '')}</b> ${x.h ? `<b>${esc(x.h)}:</b> ` : ''}${sqSnip([x.t, ...(x.steps || [])].join(' '), v)}` })));
   return G;
 }
 VIEWS.search = () => head('Αναζήτηση') + `<div class="row"><input class="field" id="sq" type="search" value="${esc(SQ)}" placeholder="Αναζήτηση σε όλο το έργο" aria-label="Αναζήτηση σε όλο το έργο" style="flex:1 1 260px" autocomplete="off" enterkeyhint="search"></div><div id="sq-out" aria-live="polite"></div>`;
