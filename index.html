@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="034b2006b939ec83"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="44936f7777d7f005"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -1638,7 +1638,7 @@ const remFor = P => P && P !== '*' ? RNOTES.filter(x => isRem(x) && (x.who || []
 // ── running gags: ό,τι επαναλαμβάνεται επίτηδες. Μετριούνται κατευθείαν από το κείμενο, οπότε μένουν σωστά μετά από κάθε αλλαγή.
 // in: 's' ατάκες · 'a' οδηγίες/SFX · 'all' και τα δύο · roles: μόνο αυτοί μετράνε στο target · seq: μόνο αυτές οι σκηνές
 const GAGS = [
-  { id: 'skata', t: '«Σκατά»', d: 'Ο Σαρρής (Δέσποινα) το λέει ακριβώς τρεις φορές σε όλο το έργο.', re: '(?<!\\p{L})σκατά(?!\\p{L})', in: 's', roles: ['Κ. ΣΑΡΡΗΣ'], target: 3 },
+  { id: 'skata', t: '«Σκατά»', d: 'Ο Σαρρής (Δέσποινα) το λέει ακριβώς τρεις φορές σε όλο το έργο.', re: '(?:^|[^\\p{L}])σκατά(?!\\p{L})', in: 's', roles: ['Κ. ΣΑΡΡΗΣ'], target: 3 },
   { id: 'paf', t: '«Παφ!»', d: 'Όλοι κάνουν «Παφ!» κάθε φορά που πέφτει ξύλο (σημείωση 7/12). Οι στιγμές της Σκηνής 7:', re: '(τον|της|του) (χτυπά|βαράει)|χτυπά (ξανά|πιο)|γροθιά|μπουνιά', in: 'a', seq: [7] },
   { id: 'geia', t: '«Γεια σας, παιδιά!»', d: 'Ο χαιρετισμός της απόδρασης, που ξαναγυρνάει ως τον επίλογο.', re: 'γει[αά] σας,? παιδι[άα]', in: 'all' },
   { id: 'babakouli', t: '«Μπαμπακούλη»', d: 'Έτσι φωνάζει η Βιολέττα τον πατέρα της.', re: 'μπαμπακο[υύ]+λη', in: 's' },
@@ -2297,7 +2297,7 @@ function trArrow(r, n, dir) {
   // (τα ονόματα των ρόλων γίνονται πρώτα αριθμοί, γιατί το «Κ. ΣΑΡΡΗΣ» έχει κι αυτό τελεία)
   for (const m of cand) { const b = TR.by[m]; if (!b || b.k === 's') continue; const names = [];
     const th = String(b.th || esc(b.t || '')).replace(/data-r="([^"]+)"/g, (x, q) => `data-r="${names.push(q) - 1}"`);
-    for (const h of th.split(/(?<=[.!;…])\s+/)) {
+    for (const h of th.replace(/([.!;…])\s+/g, '$1\u0000').split('\u0000')) {   // όχι lookbehind: τα παλιά iPhone (iOS < 16.4) δεν το διαβάζουν και σταματάει όλη η εφαρμογή
       const t = h.replace(/<[^>]+>/g, ''), nm = [...h.matchAll(/data-r="(\d+)"/g)].map(x => names[+x[1]]);
       if ((nm.includes(r) || !nm.length) && verb.test(t) && TR_ARW.test(t)) return { a: t.match(TR_ARW)[0], n: m }; } }
   return null;
