@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="5af6807f3e82d155"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="ad100f0f3aa30d6e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -491,6 +491,9 @@ html.drawer-open{overflow:hidden}
 .cue-in{font-size:.92em;color:var(--soft);margin:0 0 6px;padding-left:10px;border-left:3px solid var(--faint)}
 .cue-in b{color:var(--ink)}
 .cue-in i{display:block;margin-top:2px}
+/* Αρχική: λωρίδα «επόμενη πρόβα» */
+.reh-ban{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;width:100%;margin:0 0 14px;padding:9px 12px;border:2px solid var(--ink);background:var(--blue);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.reh-ban .tiny{color:inherit;margin:0}.reh-ban b{font-size:18px;font-weight:900}
 /* Αρχική: για την πρόβα */
 .today{margin:12px 0 0;border-left:10px solid var(--pc,var(--ink))}
 .today-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -882,7 +885,7 @@ VIEWS.home = () => {
   const nn = a ? newsN(a.name) : 0;
   const newsCard = nn ? `<div class="card new-card"><div class="tiny">Τι άλλαξε για σένα</div><div class="number">${nn}</div>
       <div class="small">στο κείμενο, στη διανομή, στα αντικείμενα</div><div class="row" style="margin-top:10px"><button class="btn blue" data-go="news">Δες τι άλλαξε</button></div></div>` : '';
-  return head('Η πρόβα ξεκινά.') + `<p class="sub">${esc(D.meta.genre)} · ${esc(D.meta.company)}</p>` +
+  return head('Η πρόβα ξεκινά.') + `<p class="sub">${esc(D.meta.genre)} · ${esc(D.meta.company)}</p>` + rehBanner() +
     `<div class="grid home-grid">
       ${countCard()}
       ${a ? '' : `<div class="card orange wide">${homeAway()}<div class="row"><button class="btn" data-go="plan">Απουσίες</button><button class="btn" data-go="read">Ανάγνωση</button></div></div>`}
@@ -898,6 +901,18 @@ VIEWS.home = () => {
     // στο τέλος πάντα όσα αφορούν εσένα: νέες σημειώσεις, τι άλλαξε, οι ατάκες σου, η επόμενη πρόβα
     (a ? `<div class="section" style="margin-top:26px"><h2>Για σένα · ${esc(a.name)}</h2><div class="grid">${newCard}${newsCard}${mineCard}</div>${todayCard(a)}</div>` : '');
 };
+
+// λωρίδα «επόμενη πρόβα»: πρώτα τα δεδομένα (null από την πρεμιέρα και μετά), μετά η εμφάνιση
+function nextRehInfo(t = today()) {
+  const d = isReh(t) ? t : nextReh(t, 1);
+  if (d >= D.premiere.first) return null;
+  const n = Math.round((dOf(d) - dOf(t)) / 864e5);
+  return { d, today: n === 0, when: n === 0 ? '' : n === 1 ? 'αύριο' : `σε ${n} μέρες`, away: !!S.actor && awayAll(d).has(S.actor) };
+}
+function rehBanner() {
+  const i = nextRehInfo(); if (!i) return '';
+  return `<button class="reh-ban" data-go="plan"><span class="tiny">${i.today ? 'Πρόβα σήμερα' : 'Επόμενη πρόβα'}</span><b>${dayT(i.d)}</b>${i.when ? `<span>${i.when}</span>` : ''}${i.away ? '<span class="pill" style="--pc:var(--orange)">λείπεις</span>' : ''}</button>`;
+}
 
 // μεγάλη αντίστροφη μέτρηση: μέρες και πρόβες ως την πρεμιέρα
 function premLeft() {
