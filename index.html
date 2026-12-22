@@ -1,4 +1,4 @@
-<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="2912b839c15408b0"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
+<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><meta name="app-version" content="5af6807f3e82d155"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Parian Job"><script>(() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const mine = document.querySelector('meta[name="app-version"]').content, C = 'parian-job-app';
   let touched = false, ready = false, busy = false, hiddenAt = 0;
@@ -1136,7 +1136,10 @@ const FUT0 = [   // ό,τι είπαν οι ίδιοι (16 Νοε 2026)
   // 15 Δεκ
   { id: 'k3', who: 'ΣΤΕΡΓΙΟΣ', from: '2026-12-21', to: '2027-01-08' },
   // 16 Δεκ: ΖΩΗ και ΝΙΚΟΣ λείπουν την Πέμπτη 17/12 (η ΖΩΗ είναι ήδη στο g2)
-  { id: 'k4', who: 'ΝΙΚΟΣ', from: '2026-12-17', to: '2026-12-17' }];
+  { id: 'k4', who: 'ΝΙΚΟΣ', from: '2026-12-17', to: '2026-12-17' },
+  // 22 Δεκ: ΣΤΑΘΗΣ, ΕΛΠΙΔΑ και ΔΑΝΑΗ λείπουν 11–16/1· ο ΓΙΑΓΚΟΣ λείπει 13 και 14/1
+  { id: 'l1', who: 'ΣΤΑΘΗΣ', from: '2027-01-11', to: '2027-01-16' }, { id: 'l2', who: 'ΕΛΠΙΔΑ', from: '2027-01-11', to: '2027-01-16' }, { id: 'l3', who: 'ΔΑΝΑΗ', from: '2027-01-11', to: '2027-01-16' },
+  { id: 'l4', who: 'ΓΙΑΓΚΟΣ', from: '2027-01-13', to: '2027-01-14' }];
 const PEOPLE = D.actors.map(a => a.name).concat(STAFF.map(p => p.name));
 const isoD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => isoD(new Date());
@@ -1149,8 +1152,8 @@ const rangeT = f => { const a = dOf(f.from), b = dOf(f.to);
 const REH = [1, 3, 4];   // πρόβες: Δευτέρα, Τετάρτη, Πέμπτη
 // πρόβες που άλλαξαν μέρα: προγραμματισμένη → πραγματική
 const REH_MOVED = { '2026-12-09': '2026-12-08' };
-// διακοπές χωρίς πρόβα (15/12: τελευταία πρόβα του 2026 στις 23/12, επόμενη 11/1)
-const REH_OFF = [{ t: 'Γιορτές', from: '2026-12-24', to: '2027-01-10' }];
+// διακοπές χωρίς πρόβα (22/12: τελευταία πρόβα του 2026 ήταν στις 16/12, επόμενη 11/1)
+const REH_OFF = [{ t: 'Ακυρώθηκε', from: '2026-12-17', to: '2026-12-17' }, { t: 'Γιορτές', from: '2026-12-21', to: '2027-01-10' }];
 const isReh = s => !REH_OFF.some(f => s >= f.from && s <= f.to) && isRehDay(s);
 const isRehDay = s => Object.values(REH_MOVED).includes(s) || (REH.includes(dOf(s).getDay()) && !REH_MOVED[s]);
 for (const [a, b] of Object.entries(REH_MOVED)) for (const k of ['log', 'ov']) if (S[k] && S[k][a] && !S[k][b]) { S[k][b] = S[k][a]; delete S[k][a]; }
